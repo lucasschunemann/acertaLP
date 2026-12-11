@@ -1,6 +1,6 @@
 # Acerta · landing page · design
 
-Data: 2026-12-11 · Autor do produto e do design: lucas von · Status: rascunho para aprovação
+Data: 2026-12-11 · Autor do produto e do design: lucas von · Status: aprovado para implementação
 
 ## 1. Intenção
 
@@ -56,7 +56,7 @@ A página se apoia em *Powers of Ten*, de Charles e Ray Eames (1977): uma câmer
 
 A ordem é proposta. Os textos são rascunhos de tom, a ser refinados na implementação.
 
-0. **Navegação fixa.** Logo acerta · O zoom · Teste · Produto · Acompanha · Planos · toggle "Notas de design" · Entrar · Agendar demonstração.
+0. **Navegação fixa.** Logo acerta · O zoom · Teste · Produto · Acompanha · Recorte · toggle "Notas de design" · Entrar · Agendar demonstração.
 
 1. **Hero: o país em pontos.** O mapa do Brasil é formado por milhares de pontos, um por loja, que respiram. Headline no espírito de "Você vende para o distribuidor. Quem decide é a loja." Subtítulo: o Acerta mostra o que acontece depois do distribuidor, loja por loja, nota por nota. CTAs: "Começar o zoom" (rola) e "Agendar demonstração". Uma HUD discreta de escala, inspirada na régua dos Eames, mostra a profundidade atual: `país · estado · categoria · loja · nota · SKU`. Ela usa os mesmos chips de recorte do produto.
 
@@ -77,15 +77,15 @@ A ordem é proposta. Os textos são rascunhos de tom, a ser refinados na impleme
 
 7. **Análise de IA.** O bloco "Análise de IA" do produto se expande e se escreve ao vivo: 2 pontos de atenção, 2 avanços e 3 ações sugeridas. A pessoa troca o recorte e uma nova análise roteirizada é escrita. Cada afirmação aponta (hover) para o número do painel que a sustenta, o que torna a IA auditável. É um argumento de UX forte para esse público.
 
-8. **O ciclo: Acerta + Acompanha.** Um simulador com um slider, "lojas da sua base usando o Acompanha", de 10% a 80%. À medida que sobe, o mapa ganha nitidez (pontos acendem), a faixa de confiança dos KPIs estreita e um contador mostra o que a loja ganha (tempo devolvido ao balcão, número já usado na LP do Acompanha). Mensagem: oferecer o Acompanha às suas lojas melhora a operação delas e a sua visão. Link para a LP do Acompanha, com a transição de cor navy → verde.
+8. **O ciclo: Acerta + Acompanha.** Um simulador com um slider, "lojas da sua base usando o Acompanha", de 10% a 80%. À medida que sobe, o mapa ganha nitidez (pontos acendem), a faixa de confiança dos KPIs estreita e um contador mostra o que a loja ganha (tempo devolvido ao balcão, número já usado na LP do Acompanha). Modelo comercial atual: a indústria **recomenda** o Acompanha às suas lojas (divulgação), sem patrocínio nem desconto. Mensagem: recomendar o Acompanha melhora a operação das suas lojas e a sua visão do mercado. CTA "Conhecer o Acompanha" (link para a LP dele), com a transição de cor navy → verde.
 
-9. **Privacidade e método.** Um bloco curto e sóbrio explica que a fonte são as notas fiscais de compra das lojas e que nenhum preço individual de loja é exposto. Outros parâmetros (agregação, número mínimo de lojas por recorte) estão pendentes de validação pelo produto, ver a seção 8.
+9. **Privacidade e método.** Um bloco sóbrio, com afirmações firmes, que responde à objeção "vocês mostram meus dados aos concorrentes?". Pontos: fonte nas notas fiscais de compra das lojas, com consentimento da loja no Acompanha; anonimização da base (loja e preço individual nunca aparecem); dados exibidos sempre agregados; base legal e tratamento conforme a LGPD; tratamento de outliers e saneamento da base antes de qualquer indicador. Formato: quatro ou cinco cards curtos, cada um com uma microanimação que demonstra o princípio (por exemplo, nomes de lojas virando pontos indistintos; um outlier sendo filtrado de uma série). Números específicos (como o mínimo de lojas por recorte) só entram se o autor os fornecer.
 
-10. **Planos.** Estrutura e conteúdo pendentes, ver a seção 8. CTA principal "Agendar demonstração".
+10. **Monte seu recorte (no lugar de "Planos").** A contratação é por categoria × estado: a indústria escolhe as categorias que vende e os estados que quer analisar, e o orçamento depende dessa combinação. A seção vira um configurador: a pessoa seleciona categorias (chips) e estados (clicando no mapa ou por região) e vê, ao vivo, o escopo do recorte com dados fictícios, como market size coberto, lojas na amostra e concorrentes monitorados. Não há preço. O CTA "Receber proposta para este recorte" leva ao formulário com o recorte preenchido.
 
 11. **Perguntas frequentes.** Acordeão.
 
-12. **CTA final + formulário de demonstração.** Nome, empresa, cargo, e-mail corporativo. É uma página de portfólio, então nada é enviado, como no Acompanha.
+12. **CTA final + formulário de demonstração.** Nome, empresa, cargo, e-mail corporativo e o recorte escolhido na seção 10 (editável). É uma página de portfólio, então nada é enviado, como no Acompanha.
 
 13. **Rodapé.** "Acerta · proposta vX · Produto e design: lucas von" e o aviso de dados de exemplo.
 
@@ -107,10 +107,10 @@ A ordem é proposta. Os textos são rascunhos de tom, a ser refinados na impleme
 - Técnica das partículas da subida (SVG, Canvas 2D ou DOM), desde que mantenha 60 fps em notebook comum. Chamada do autor do documento: Canvas 2D para as partículas e SVG para o mapa.
 - Textos finais de microcopy, dentro do tom definido.
 
-## 8. Pendências que dependem do autor
+## 8. Decisões do autor (respondidas em 2026-12-11)
 
-1. **Modelo comercial do ciclo (seção 8).** Como a indústria "oferece" o Acompanha às lojas: patrocina a assinatura, indica com desconto ou só divulga? Isso define a promessa e o CTA do simulador.
-2. **O que se pode afirmar sobre privacidade e método (seção 9).** Agregação mínima, anonimização, base legal. Até haver resposta, a página só diz que a fonte são as notas de compra das lojas e que nenhum preço individual é exposto.
-3. **Planos (seção 10).** Existem planos ou módulos (por exemplo, básico versus radar e IA, ou cobrança por categorias e estados no plano)? Sem resposta, a seção vira um único bloco "Planos sob medida para o tamanho da sua operação".
+1. **Ciclo:** por ora a indústria apenas recomenda o Acompanha às lojas. Patrocínio ou desconto estão em estudo e ficam fora da página.
+2. **Privacidade e método:** a página pode afirmar com firmeza a anonimização da base, a agregação, a base legal (LGPD), o tratamento de dados e de outliers.
+3. **Contratação:** não há planos nem módulos; o preço depende de categorias × estados (ou regiões). A seção de planos vira o configurador "Monte seu recorte".
 
 **Chamadas feitas pelo autor do documento** (podem ser revistas): marca grafada em minúsculas ("acerta"), como na capa do Figma; apenas PT-BR; nome de loja e números de base fictícios; o "Assistente de IA" do produto entra como CTA secundário dentro da seção 7, não como seção própria; cargos da persona (comercial, trade, inteligência de mercado, BI) usados no campo "cargo" do formulário e no tom.
