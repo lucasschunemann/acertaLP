@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Acerta · Inteligência de mercado para a indústria de materiais de construção</title>
-  <meta name="claude:search" content="Landing page de um SaaS de inteligência de mercado para indústrias de materiais de construção. Um zoom contínuo guiado pela rolagem desce do mapa do Brasil a uma loja e a uma nota fiscal e volta ao painel. O visitante faz um teste, explora um painel com drill-down, troca recortes de um radar de concorrentes, vê uma análise de IA e monta um recorte de contratação. Visual claro, navy e branco, com muito motion.">
-  <meta name="description" content="O Acerta lê as notas fiscais de compra das lojas de material de construção e mostra à indústria market size, share, ranking e cobertura de lojas, do país ao produto.">
+  <meta name="claude:search" content="Landing page conceitual de um SaaS de inteligência de mercado para indústrias de materiais de construção. Um zoom contínuo guiado pela rolagem desce do mapa do Brasil a uma loja e volta ao painel. As telas do produto aparecem como skeletons animados, sem dados. O visitante faz um teste de estimativa, explora um painel com drill-down, troca recortes de um radar e vê uma análise de IA. Visual claro, navy e branco, com muito motion.">
+  <meta name="description" content="O Acerta mostra à indústria de materiais de construção o que acontece com o produto depois que ele sai da fábrica, do país à prateleira da loja.">
   <meta name="theme-color" content="#fafaf9">
-  <meta property="og:title" content="Acerta · Do Brasil inteiro à última nota">
-  <meta property="og:description" content="Market size, share, ranking e cobertura de lojas a partir das notas fiscais de compra das lojas.">
+  <meta property="og:title" content="Acerta · Do Brasil inteiro à última prateleira">
+  <meta property="og:description" content="O que acontece com o produto depois do sell-in, do país à prateleira da loja.">
   <link rel="preload" href="vendor/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="vendor/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 49 48'%3E%3Cg fill='%23183358'%3E%3Cpath d='M4.15882 47.1724H23.525C24.0433 47.1724 24.5522 47.0347 24.999 46.7733L46.3989 34.2595C47.289 33.7389 47.8351 32.7884 47.8351 31.7615V28.1736C48.1012 28.3321 48.3783 28.474 48.665 28.5981V31.7615C48.665 33.0825 47.9624 34.3045 46.8187 34.9734L25.4188 47.4873C24.8446 47.823 24.1908 48 23.525 48H4.15882C2.09327 48 0.418808 46.3325 0.418808 44.2755V15.9748C0.418808 14.6421 1.13384 13.4109 2.29383 12.7463L23.6759 0.49612C24.2432 0.171078 24.8864 0 25.5409 0H44.9249C46.9906 0 48.665 1.66756 48.665 3.72458V11.2129C48.3783 11.3371 48.1012 11.4791 47.8351 11.6375V3.72458C47.8351 2.12571 46.5334 0.827573 44.9249 0.827573H25.5409C25.0314 0.827573 24.5308 0.96076 24.0893 1.21371L2.7072 13.4639C1.8045 13.9811 1.24865 14.9387 1.24865 15.9748V44.2755C1.24865 45.8743 2.55048 47.1724 4.15882 47.1724Z'/%3E%3Cpath d='M35.5627 24.7773H43.9987V27.2387H35.5627C32.6397 27.2387 30.2702 24.8756 30.2702 21.9606V15.8789C30.2702 14.0816 31.7312 12.6246 33.5335 12.6246H43.9987V15.0859H33.5335C33.0943 15.0859 32.7383 15.4409 32.7383 15.8789V21.9606C32.7383 23.5163 34.0028 24.7773 35.5627 24.7773Z'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M23.0672 15.062H14.6312V12.6007H23.0672C25.9901 12.6007 28.3597 14.9637 28.3597 17.8787V23.9605C28.3597 25.7577 26.8987 27.2147 25.0964 27.2147H17.2773C15.4751 27.2147 14.0142 25.7577 14.0142 23.9605V23.7521C14.0142 22.5887 14.6368 21.5139 15.6474 20.9328L24.8115 15.6631C24.3313 15.2865 23.7255 15.062 23.0672 15.062ZM16.8801 23.0651L25.8916 17.8832V23.9605C25.8916 24.3984 25.5356 24.7534 25.0964 24.7534H17.2773C16.8382 24.7534 16.4822 24.3984 16.4822 23.9605V23.7521C16.4822 23.4685 16.6339 23.2066 16.8801 23.0651Z'/%3E%3C/g%3E%3C/svg%3E">
@@ -41,8 +41,7 @@
     <a href="#zoom">O zoom</a>
     <a href="#teste">Teste</a>
     <a href="#produto">Produto</a>
-    <a href="#ciclo">Acompanha</a>
-    <a href="#recorte">Recorte</a>
+    <a href="#ia">Análise</a>
     <a href="#perguntas">Perguntas</a>
   </nav>
   <div class="nav__right">
@@ -68,107 +67,106 @@
     <canvas class="zoom__canvas" id="zoomCanvas" aria-hidden="true"></canvas>
 
     <div class="zoom__hero" id="zoomHero">
-      <h1 class="h-xl hero__title" id="hero-title" data-note="Título como percurso|O título descreve o caminho que a página faz logo em seguida, do país à nota fiscal.">
+      <h1 class="h-xl hero__title" id="hero-title" data-note="Título como percurso|O título descreve o caminho que a página faz logo em seguida, do país à prateleira da loja.">
         <span class="line"><span>Do Brasil inteiro</span></span>
-        <span class="line"><span>à última nota.</span></span>
+        <span class="line"><span>à última prateleira.</span></span>
       </h1>
-      <p class="lead hero__lead">O Acerta lê as notas fiscais de compra das lojas de material de construção. Com elas, a sua indústria vê em quais lojas o produto chegou e quanto o concorrente vendeu na mesma prateleira.</p>
+      <p class="lead hero__lead">O Acerta mostra à indústria de materiais de construção o que acontece com o produto depois que ele sai da fábrica: em que lojas chega, ao lado de quais marcas e como isso muda pelo país.</p>
       <div class="hero__ctas">
         <a class="btn btn--navy" href="#zoomStart" data-zoom-start>Começar o zoom <svg class="arrow" width="18" height="18"><use href="#i-down"/></svg></a>
         <a class="btn btn--ghost" href="#demonstracao">Agendar demonstração</a>
       </div>
-      <p class="hero__legend"><i></i> cada ponto é uma loja que compra material de construção</p>
+      <p class="hero__legend"><i></i> cada ponto representa uma loja · distribuição ilustrativa</p>
     </div>
 
     <ol class="zoom__crumbs" id="zoomCrumbs" aria-hidden="true">
-      <li>Brasil</li><li>São Paulo</li><li>Pisos e Porcelanatos</li><li>Casa Moura</li><li>NF-e 48.213</li><li>PB-3112</li>
+      <li>Brasil</li><li>Estado</li><li>Categoria</li><li>Loja</li><li>Compra</li><li>Produto</li>
     </ol>
 
-    <div class="zoom__scale" id="zoomScale" aria-hidden="true" data-note="A régua dos Eames|Em Powers of Ten (1977), Charles e Ray Eames marcam cada salto de escala na tela. Aqui a régua faz o mesmo e usa os níveis do próprio produto: país, estado, categoria, loja, nota, SKU.">
+    <div class="zoom__scale" id="zoomScale" aria-hidden="true" data-note="A régua dos Eames|Em Powers of Ten (1977), Charles e Ray Eames marcam cada salto de escala na tela. Aqui a régua faz o mesmo e usa os níveis do próprio produto: país, estado, categoria, loja, compra, produto.">
       <span class="zoom__ratio" id="zoomRatio">1 : 40.000.000</span>
       <ul>
-        <li>país</li><li>estado</li><li>categoria</li><li>loja</li><li>nota</li><li>SKU</li>
+        <li>país</li><li>estado</li><li>categoria</li><li>loja</li><li>compra</li><li>produto</li>
       </ul>
     </div>
 
     <div class="zoom__caps" id="zoomCaps">
-      <p class="cap" data-cap="1">Cada ponto é uma das <b class="cap__n tnum">3.887</b> lojas da amostra.</p>
-      <p class="cap" data-cap="2">Em São Paulo, <b>479 lojas</b> compram a sua categoria. A sua indústria vende para <b>183</b> delas.</p>
-      <p class="cap" data-cap="3">Os pontos escuros são as <b>211 lojas</b> que compraram Pisos e Porcelanatos em maio.</p>
-      <p class="cap" data-cap="4">A Casa Moura, em Campinas, compra Alvenita de um distribuidor. Para a fábrica, essa venda termina no distribuidor.</p>
-      <p class="cap" data-cap="5">A nota fiscal de compra da loja registra cada produto, o fornecedor, a quantidade e o preço pago.</p>
-      <p class="cap cap--big" data-cap="6">É esta linha que o sell-in não mostra.</p>
-      <p class="cap" data-cap="7">O Acerta faz essa leitura em <b class="tnum" id="notesCount">0</b> notas de compra por mês, no país inteiro.</p>
+      <p class="cap" data-cap="1">Cada ponto representa uma loja. A distribuição é ilustrativa.</p>
+      <p class="cap" data-cap="2">Num estado, a leitura separa as lojas que compram a categoria das que já compram a sua marca.</p>
+      <p class="cap" data-cap="3">Os pontos escuros são as lojas em que a categoria circula.</p>
+      <p class="cap" data-cap="4">Esta loja compra a sua marca por um intermediário. Para a fábrica, a venda termina ali.</p>
+      <p class="cap" data-cap="5">Cada compra da loja deixa um rastro: o que entrou, de quem e ao lado de quê.</p>
+      <p class="cap cap--big" data-cap="6">É este trecho que o sell-in não mostra.</p>
+      <p class="cap" data-cap="7">O Acerta faz essa leitura em escala, no país inteiro.</p>
       <p class="cap cap--big" data-cap="8">E organiza tudo no painel da <span class="navy">sua indústria.</span></p>
     </div>
 
-    <!-- loja -->
+    <!-- loja (estrutura) -->
     <article class="store" id="storeCard" aria-hidden="true">
       <header class="store__hd">
-        <span class="store__av">CM</span>
-        <div><b>Casa Moura Materiais de Construção</b><small>Campinas, SP · loja de médio porte</small></div>
+        <span class="sk sk--av"></span>
+        <div class="sk-stack"><span class="sk sk--h" style="--w:78%"></span><span class="sk sk--t" style="--w:48%"></span></div>
       </header>
-      <dl class="store__kv">
-        <div><dt>Notas de compra por mês</dt><dd class="tnum">214</dd></div>
-        <div><dt>Fornecedores ativos</dt><dd class="tnum">38</dd></div>
-        <div><dt>Compra Alvenita via</dt><dd>distribuidor</dd></div>
-      </dl>
-      <p class="store__acomp"><i></i> Usa o Acompanha · notas lidas automaticamente</p>
+      <div class="store__kv">
+        <div><span class="sk sk--t" style="--w:52%"></span><span class="sk sk--t sk--ink" style="--w:16%"></span></div>
+        <div><span class="sk sk--t" style="--w:40%"></span><span class="sk sk--t sk--ink" style="--w:12%"></span></div>
+        <div><span class="sk sk--t" style="--w:46%"></span><span class="sk sk--t sk--ink" style="--w:26%"></span></div>
+      </div>
+      <p class="store__via"><i></i> compra a sua marca via intermediário</p>
     </article>
 
-    <!-- nota fiscal -->
+    <!-- registro de compra (estrutura) -->
     <article class="nf" id="nfCard" aria-hidden="true">
       <header class="nf__hd">
-        <div><b>DANFE</b><small>Documento auxiliar da nota fiscal eletrônica</small></div>
-        <div class="nf__no"><b>NF-e 48.213</b><small>Série 1 · 14/05/2026</small></div>
+        <div class="sk-stack"><span class="sk sk--h" style="--w:96px"></span><span class="sk sk--t" style="--w:170px"></span></div>
+        <div class="sk-stack sk-stack--end"><span class="sk sk--h" style="--w:88px"></span><span class="sk sk--t" style="--w:120px"></span></div>
       </header>
       <div class="nf__parties">
-        <div><small>Emitente</small><b>Distribuidora Vale Paulista Ltda.</b></div>
-        <div><small>Destinatário</small><b>Casa Moura Materiais de Construção</b></div>
+        <div class="sk-stack"><span class="sk sk--t" style="--w:34%"></span><span class="sk" style="--w:82%"></span></div>
+        <div class="sk-stack"><span class="sk sk--t" style="--w:40%"></span><span class="sk" style="--w:74%"></span></div>
       </div>
       <div class="nf__table">
-        <div class="nf__row nf__row--hd"><span>Produto</span><span>Qtd.</span><span>Unit.</span><span>Total</span></div>
-        <div class="nf__row" data-line="hit"><span>PISO ACETINADO 60X60 AREIA · ALVENITA</span><span>120 m²</span><span>59,90</span><span>7.188,00</span></div>
-        <div class="nf__row" data-line="rival"><span>PORCELANATO POLIDO 80X80 · PEDRAMIX</span><span>80 m²</span><span>89,50</span><span>7.160,00</span></div>
-        <div class="nf__row"><span>ARGAMASSA AC-III 20KG · LIGANORTE</span><span>60 sc</span><span>32,40</span><span>1.944,00</span></div>
-        <div class="nf__row"><span>REJUNTE FLEX CINZA 5KG · COLATTO</span><span>30 un</span><span>18,90</span><span>567,00</span></div>
+        <div class="nf__row nf__row--hd"><span class="sk sk--t" style="--w:38%"></span><span class="sk sk--t" style="--w:70%"></span><span class="sk sk--t" style="--w:70%"></span><span class="sk sk--t" style="--w:70%"></span></div>
+        <div class="nf__row" data-line="hit"><span class="sk" style="--w:86%"></span><span class="sk" style="--w:80%"></span><span class="sk" style="--w:70%"></span><span class="sk" style="--w:90%"></span></div>
+        <div class="nf__row" data-line="rival"><span class="sk" style="--w:78%"></span><span class="sk" style="--w:70%"></span><span class="sk" style="--w:80%"></span><span class="sk" style="--w:86%"></span></div>
+        <div class="nf__row"><span class="sk" style="--w:70%"></span><span class="sk" style="--w:60%"></span><span class="sk" style="--w:74%"></span><span class="sk" style="--w:80%"></span></div>
+        <div class="nf__row"><span class="sk" style="--w:62%"></span><span class="sk" style="--w:74%"></span><span class="sk" style="--w:66%"></span><span class="sk" style="--w:72%"></span></div>
       </div>
-      <footer class="nf__ft"><span>Valor total da nota</span><b class="tnum">R$ 16.859,00</b></footer>
+      <footer class="nf__ft"><span class="sk sk--t" style="--w:30%"></span><span class="sk sk--h sk--ink" style="--w:22%"></span></footer>
       <div class="nf__callout" id="nfCallout">
-        <span class="nf__tag">sell-out</span>
-        <p><b>Alvenita · Piso Acetinado 60×60</b> · 120 m² a R$ 59,90 · canal indireto · Campinas, SP</p>
-        <p class="muted">Na mesma nota, a Pedramix vendeu 80 m² de porcelanato.</p>
+        <span class="nf__tag">sua marca</span>
+        <p><b>A linha da sua marca:</b> o que a loja comprou, quando e por qual canal.</p>
+        <p class="muted">Na mesma compra, a linha de um concorrente.</p>
       </div>
     </article>
 
-    <!-- painel final -->
+    <!-- painel final (estrutura) -->
     <div class="dash" id="dashCard" aria-hidden="true">
       <div class="dash__top">
-        <span class="app-av">AL</span>
-        <span class="dash__chip"><svg width="14" height="14"><use href="#i-cal"/></svg> Mai/26 <em>Mensal</em></span>
-        <span class="dash__chip">Todas as marcas</span>
-        <span class="dash__seg"><b>Todos</b><span>Diretos</span></span>
+        <span class="sk sk--av sk--avsm"></span>
+        <span class="sk sk--pill" style="--w:110px"></span><span class="sk sk--pill" style="--w:96px"></span>
+        <span class="dash__seg"><b></b><span></span></span>
         <span class="dash__ai"><svg width="14" height="14"><use href="#i-spark"/></svg> Assistente de IA</span>
       </div>
       <div class="dash__body">
         <div class="dash__head">
-        <small class="muted">Brasil</small>
-        <h3 class="dash__title">Visão nacional</h3>
-        <div class="kpis">
-          <div class="kpi"><small>Market size</small><b><span data-count="14.42" data-dec="2" data-pre="R$ ">0</span> <em>bi</em></b><span class="kpi__sub">compras do mercado no recorte</span><i class="kpi__bar"><i style="--w:13%"></i></i></div>
-          <div class="kpi"><small>Ranking</small><b><span data-count="5" data-dec="0">0</span>º <em>de 11</em></b><span class="kpi__sub">indústrias ativas no recorte</span><span class="pill pill--good">3 posições</span></div>
-          <div class="kpi"><small>Share de mercado</small><b><span data-count="15.24" data-dec="2">0</span>%</b><span class="kpi__sub">do volume financeiro total</span><span class="pill pill--good">+0,21 p.p.</span></div>
-          <div class="kpi"><small>Lojas atendidas</small><b><span data-count="1668" data-dec="0">0</span> <em>/ 3.887</em></b><span class="kpi__sub">lojas compradoras</span><i class="kpi__bar"><i style="--w:43%"></i></i></div>
-        </div>
+          <span class="sk sk--t" style="--w:64px"></span>
+          <span class="dash__title"><span class="sk sk--title" style="--w:260px"></span></span>
+          <div class="kpis">
+            <div class="kpi"><span class="sk sk--t" style="--w:48%"></span><span class="sk sk--xl" style="--w:62%"></span><span class="sk sk--t" style="--w:80%"></span><i class="kpi__bar"><i style="--w:34%"></i></i></div>
+            <div class="kpi"><span class="sk sk--t" style="--w:40%"></span><span class="sk sk--xl" style="--w:38%"></span><span class="sk sk--t" style="--w:70%"></span><i class="kpi__bar"><i style="--w:58%"></i></i></div>
+            <div class="kpi"><span class="sk sk--t" style="--w:52%"></span><span class="sk sk--xl" style="--w:54%"></span><span class="sk sk--t" style="--w:76%"></span><i class="kpi__bar"><i style="--w:46%"></i></i></div>
+            <div class="kpi"><span class="sk sk--t" style="--w:44%"></span><span class="sk sk--xl" style="--w:66%"></span><span class="sk sk--t" style="--w:64%"></span><i class="kpi__bar"><i style="--w:72%"></i></i></div>
+          </div>
         </div>
         <div class="dash__lower">
           <div class="dash__mapslot" id="dashMapSlot"></div>
           <div class="dash__list">
-            <div class="dl__hd"><span>Estado</span><span>Market size</span><span>Share</span></div>
-            <div class="dl__row"><b>SP</b><span>São Paulo</span><span>R$ 1,87 bi</span><span>23,65%</span></div>
-            <div class="dl__row dl__row--out"><b>MG</b><span>Minas Gerais</span><span class="warn">fora do plano</span><span class="warn">37 SKUs com giro</span></div>
-            <div class="dl__row"><b>GO</b><span>Goiás</span><span>R$ 1,20 bi</span><span>21,84%</span></div>
-            <div class="dl__row"><b>PR</b><span>Paraná</span><span>R$ 1,11 bi</span><span>21,30%</span></div>
+            <div class="dl__hd"><span class="sk sk--t" style="--w:40%"></span><span class="sk sk--t" style="--w:70%"></span><span class="sk sk--t" style="--w:70%"></span></div>
+            <div class="dl__row"><span class="sk sk--uf"></span><span class="sk sk--t" style="--w:72%"></span><span class="sk sk--t" style="--w:70%"></span><span class="sk sk--t sk--ink" style="--w:62%"></span></div>
+            <div class="dl__row"><span class="sk sk--uf"></span><span class="sk sk--t" style="--w:58%"></span><span class="sk sk--t" style="--w:64%"></span><span class="sk sk--t" style="--w:54%"></span></div>
+            <div class="dl__row"><span class="sk sk--uf"></span><span class="sk sk--t" style="--w:66%"></span><span class="sk sk--t" style="--w:58%"></span><span class="sk sk--t" style="--w:48%"></span></div>
+            <div class="dl__row"><span class="sk sk--uf"></span><span class="sk sk--t" style="--w:50%"></span><span class="sk sk--t" style="--w:52%"></span><span class="sk sk--t" style="--w:44%"></span></div>
           </div>
         </div>
       </div>
@@ -180,7 +178,7 @@
 <!-- MANIFESTO ================================================================ -->
 <section class="section manifesto-sec">
   <div class="wrap">
-    <p class="manifesto" id="manifesto" data-note="Nomear a lacuna|O texto usa o termo do público, sell-in, e descreve o que falta nele antes de apresentar o produto. As palavras acendem com a rolagem, no ritmo da leitura.">O sell-in registra o que a fábrica vendeu ao distribuidor. O que acontece depois, em qual loja o produto foi parar e a que preço, fica fora dos relatórios. O Acerta cobre essa parte com as notas de compra das próprias lojas.</p>
+    <p class="manifesto" id="manifesto" data-note="Nomear a lacuna|O texto usa o termo do público, sell-in, e descreve o que falta nele antes de apresentar o produto. As palavras acendem com a rolagem, no ritmo da leitura.">O sell-in registra o que a fábrica vendeu ao distribuidor. O que acontece depois, em qual loja o produto foi parar e ao lado de quem, fica fora dos relatórios. O Acerta é a leitura desse trecho.</p>
   </div>
 </section>
 
@@ -189,14 +187,14 @@
   <div class="wrap">
     <div class="section__head">
       <h2 class="h-l">Onde foi parar o seu produto?</h2>
-      <p class="lead">Responda com o que a sua indústria sabe hoje. No fim, compare com o que as notas fiscais mostram.</p>
+      <p class="lead">Três perguntas que a fábrica costuma responder por estimativa. Responda com o que a sua indústria sabe hoje.</p>
     </div>
 
-    <div class="quiz" id="quiz" data-note="Aprender pelo erro|O teste pede uma estimativa antes de mostrar o dado. A diferença entre as duas explica o problema melhor que um parágrafo.">
+    <div class="quiz" id="quiz" data-note="Estimar antes de ver|O teste pede uma estimativa e devolve, ao lado dela, o lugar em que o dado medido entraria. A lacuna entre os dois é o argumento.">
       <aside class="quiz__brief">
         <span class="quiz__tag">O que a fábrica sabe</span>
-        <p class="quiz__known"><b>R$ 2,0 mi</b> de Piso Acetinado 60×60 vendidos em São Paulo nos últimos 12 meses.</p>
-        <p class="muted">Vendidos a distribuidores. Depois disso, a fábrica não tem dado.</p>
+        <p class="quiz__known">Quanto vendeu a cada distribuidor, em cada período.</p>
+        <p class="muted">Depois do distribuidor, o resto é estimativa.</p>
         <ol class="quiz__steps" id="quizSteps"><li class="is-on">Cobertura</li><li>Faixa de preço</li><li>Ranking</li><li>Resultado</li></ol>
       </aside>
 
@@ -204,10 +202,10 @@
         <!-- Q1 -->
         <div class="q is-on" data-q="0">
           <p class="q__n">Pergunta 1 de 3</p>
-          <h3 class="q__t">De cada 98 lojas que compram esse produto em SP, em quantas ele está?</h3>
+          <h3 class="q__t">Das lojas que compram a sua categoria num estado, em quantas o seu produto está?</h3>
           <div class="q__slider">
-            <output class="q__out tnum" id="q1Out">40</output><span class="q__of">de 98 lojas</span>
-            <input type="range" id="q1" min="0" max="98" value="40" aria-label="Quantidade de lojas">
+            <output class="q__out tnum" id="q1Out">40%</output><span class="q__of">das lojas</span>
+            <input type="range" id="q1" min="0" max="100" value="40" aria-label="Percentual de lojas">
             <div class="q__dots" id="q1Dots" aria-hidden="true"></div>
           </div>
           <button class="btn btn--navy" type="button" data-q-next>Confirmar <svg class="arrow" width="18" height="18"><use href="#i-arrow"/></svg></button>
@@ -217,15 +215,15 @@
           <p class="q__n">Pergunta 2 de 3</p>
           <h3 class="q__t">Em que faixa de preço o mercado concentra o volume desse produto?</h3>
           <div class="q__opts" role="radiogroup" aria-label="Faixa de preço">
-            <button type="button" class="opt" data-v="0"><b>Menor preço</b><small>R$ 64,93 a R$ 81,35</small></button>
-            <button type="button" class="opt" data-v="1"><b>Intermediária</b><small>R$ 81,35 a R$ 102,62</small></button>
-            <button type="button" class="opt" data-v="2"><b>Maior preço</b><small>R$ 102,62 a R$ 120,71</small></button>
+            <button type="button" class="opt" data-v="0"><b>Menor preço</b><small>a faixa de entrada</small></button>
+            <button type="button" class="opt" data-v="1"><b>Intermediária</b><small>o meio da prateleira</small></button>
+            <button type="button" class="opt" data-v="2"><b>Maior preço</b><small>a faixa premium</small></button>
           </div>
         </div>
         <!-- Q3 -->
         <div class="q" data-q="2">
           <p class="q__n">Pergunta 3 de 3</p>
-          <h3 class="q__t">Entre as 5 indústrias que vendem esse produto em SP, qual é a sua posição?</h3>
+          <h3 class="q__t">Entre as indústrias que vendem esse produto no estado, qual é a sua posição?</h3>
           <div class="q__opts q__opts--5" role="radiogroup" aria-label="Posição no ranking">
             <button type="button" class="opt" data-v="1"><b>1º</b></button>
             <button type="button" class="opt" data-v="2"><b>2º</b></button>
@@ -237,10 +235,10 @@
         <!-- resultado -->
         <div class="q q--result" data-q="3">
           <p class="q__n">Resultado</p>
-          <h3 class="q__t" id="quizScore">Você acertou 0 de 3.</h3>
+          <h3 class="q__t" id="quizScore">Três respostas, três estimativas.</h3>
           <div class="res" id="quizRes"></div>
           <div class="res__foot">
-            <p>No Acerta, essas respostas ficam disponíveis para cada produto e estado do plano, atualizadas todo mês.</p>
+            <p>No Acerta, as três respostas chegam medidas, por estado e por produto.</p>
             <button class="btn btn--ghost btn--sm" type="button" data-q-reset>Refazer o teste</button>
           </div>
         </div>
@@ -253,26 +251,25 @@
 <section class="section product-sec" id="produto">
   <div class="wrap">
     <div class="section__head">
-      <h2 class="h-l">Explore o Acerta com dados de exemplo.</h2>
-      <p class="lead">Clique num estado do plano para ver as categorias. Depois escolha uma classificação para abrir o produto base.</p>
+      <h2 class="h-l">Do país ao produto, em três cliques.</h2>
+      <p class="lead">As telas aparecem em estrutura, sem dados. Clique num estado, desça à categoria e abra o produto base para ver como a navegação funciona.</p>
     </div>
   </div>
   <div class="wrap wrap--wide">
     <div class="app" id="app" data-note="Overview first, zoom and filter, details on demand|O mantra de Ben Shneiderman (1996) organiza a navegação: visão geral, recorte por estado e categoria, detalhe do produto numa gaveta que não tira a pessoa do contexto.">
       <aside class="app__side" aria-hidden="true">
-        <span class="app-av">AL</span>
+        <span class="sk sk--av"></span>
         <i class="is-on"><svg width="18" height="18"><use href="#i-home"/></svg></i>
         <i><svg width="18" height="18"><use href="#i-chart"/></svg></i>
         <span class="app__grow"></span>
         <i><svg width="18" height="18"><use href="#i-gear"/></svg></i>
-        <span class="app-av app-av--me">MR</span>
+        <span class="sk sk--av sk--round"></span>
       </aside>
       <div class="app__main">
         <div class="app__top">
-          <span class="dash__chip"><svg width="14" height="14"><use href="#i-cal"/></svg> Mai/26 <em>Mensal</em></span>
-          <span class="dash__chip">Todas as marcas</span>
-          <span class="dash__seg"><b>Todos</b><span>Diretos</span></span>
-          <span class="app__upd muted">atualizado hoje, 08:40</span>
+          <span class="sk sk--pill" style="--w:112px"></span><span class="sk sk--pill" style="--w:98px"></span>
+          <span class="dash__seg"><b></b><span></span></span>
+          <span class="app__upd"><span class="sk sk--t" style="--w:120px"></span></span>
         </div>
         <div class="app__content">
           <nav class="crumbs" id="exCrumbs" aria-label="Recorte"></nav>
@@ -282,10 +279,10 @@
           <div class="geo">
             <div class="geo__hd">
               <div><b>Presença geográfica</b><small id="exHint">clique em um estado no mapa ou na lista para descer um nível</small></div>
-              <div class="geo__plan"><small>Estados no plano</small><b>9 de 27</b></div>
+              <div class="geo__plan"><small>intensidade</small><span class="geo__scale"><i></i></span></div>
             </div>
             <div class="geo__body">
-              <div class="geo__map"><svg id="exMap" viewBox="0 0 613 639" role="img" aria-label="Mapa do Brasil com os estados do plano"></svg><div class="geo__tip" id="exTip"></div></div>
+              <div class="geo__map"><svg id="exMap" viewBox="0 0 613 639" role="img" aria-label="Mapa do Brasil com intensidade ilustrativa por estado"></svg><div class="geo__tip" id="exTip"></div></div>
               <div class="geo__list">
                 <div class="sort" id="exSort" role="tablist" aria-label="Ordenar por">
                   <small>Ordenar por</small>
@@ -306,8 +303,8 @@
         <div class="drawer__panel" data-lenis-prevent role="dialog" aria-modal="false" aria-labelledby="drTitle">
           <header class="drawer__hd">
             <p class="drawer__crumbs" id="drCrumbs"></p>
-            <h4 id="drTitle">Piso Acetinado 60×60</h4>
-            <p class="muted" id="drMeta"></p>
+            <h4 id="drTitle">Produto base</h4>
+            <p class="drawer__meta" id="drMeta"></p>
             <button class="drawer__x" type="button" aria-label="Fechar" data-drawer-close><svg width="18" height="18"><use href="#i-x"/></svg></button>
           </header>
           <div class="drawer__body" id="drBody"></div>
@@ -321,23 +318,23 @@
 <section class="section radar-sec" id="radar">
   <div class="wrap">
     <div class="section__head">
-      <h2 class="h-l">Liderança nas lojas e canal de compra, marca por marca.</h2>
-      <p class="lead">Troque o recorte para ver como as marcas se reorganizam em cada estado e categoria.</p>
+      <h2 class="h-l">Cada recorte reorganiza o mercado.</h2>
+      <p class="lead">Troque o recorte e acompanhe as marcas mudando de posição. A sua aparece destacada; as outras, sem nome.</p>
     </div>
     <div class="seg-pick" id="radarPick" role="tablist" aria-label="Recorte do radar">
-      <button type="button" role="tab" class="is-on" data-r="sc">Santa Catarina · Argamassa Colante</button>
-      <button type="button" role="tab" data-r="pr">Paraná · Argamassa Colante</button>
-      <button type="button" role="tab" data-r="sp">São Paulo · Rejunte</button>
+      <button type="button" role="tab" class="is-on" data-r="a">Recorte A</button>
+      <button type="button" role="tab" data-r="b">Recorte B</button>
+      <button type="button" role="tab" data-r="c">Recorte C</button>
     </div>
     <div class="radar" data-note="Reordenar sem perder o objeto|As barras se reordenam com FLIP (First, Last, Invert, Play, técnica de Paul Lewis). A marca muda de posição sem sumir e reaparecer, então o olho acompanha quem subiu e quem caiu.">
       <div class="rcard">
-        <div class="rcard__hd"><b>Posição nas lojas</b><small>% de lojas em que a marca é a nº 1 (líder) ou está entre as top 3</small></div>
-        <div class="legend"><span><i class="sw sw--navy"></i>Líder · Top 1</span><span><i class="sw sw--pale"></i>Presença no Top 3</span></div>
+        <div class="rcard__hd"><b>Posição nas lojas</b><small>liderança e presença entre as primeiras, marca por marca</small></div>
+        <div class="legend"><span><i class="sw sw--navy"></i>Líder</span><span><i class="sw sw--pale"></i>Entre as primeiras</span></div>
         <div class="bars" id="radarPos"></div>
       </div>
       <div class="rcard">
-        <div class="rcard__hd"><b>Como as lojas compram</b><small>Proporção de compras direto do fabricante vs. distribuidores</small><span class="rcard__avg" id="radarAvg">Média 65% direto</span></div>
-        <div class="legend"><span><i class="sw sw--navy"></i>Canal direto · indústria</span><span><i class="sw sw--amber"></i>Canal indireto · distribuidor</span></div>
+        <div class="rcard__hd"><b>Como as lojas compram</b><small>proporção direta e via intermediário, marca por marca</small></div>
+        <div class="legend"><span><i class="sw sw--navy"></i>Direto da indústria</span><span><i class="sw sw--amber"></i>Via intermediário</span></div>
         <div class="bars" id="radarCh"></div>
       </div>
     </div>
@@ -349,12 +346,12 @@
   <div class="wrap">
     <div class="section__head">
       <h2 class="h-l">Análise de IA com a fonte de cada afirmação.</h2>
-      <p class="lead">A análise resume o recorte em pontos de atenção, avanços e ações sugeridas. Passe o mouse sobre uma frase para ver o indicador que a sustenta.</p>
+      <p class="lead">A análise resume o recorte em pontos de atenção, avanços e ações sugeridas. Cada frase aponta para o indicador que a sustenta: passe o mouse sobre uma linha.</p>
     </div>
     <div class="ai" id="ai" data-note="IA auditável|Para quem trabalha com dados, texto sem fonte não serve. Cada afirmação está ligada ao indicador que a sustenta, e o vínculo aparece no hover.">
       <div class="ai__bar">
-        <span class="ai__title"><svg width="16" height="16"><use href="#i-spark"/></svg> Análise de IA <small class="muted" id="aiScope">Santa Catarina · Argamassa Colante · mai/26</small></span>
-        <div class="ai__legend"><span><i class="dot dot--amber"></i>2 pontos de atenção</span><span><i class="dot dot--green"></i>2 avanços</span><span><i class="dot dot--gray"></i>3 ações sugeridas</span></div>
+        <span class="ai__title"><svg width="16" height="16"><use href="#i-spark"/></svg> Análise de IA <small class="muted" id="aiScope">Recorte A</small></span>
+        <div class="ai__legend"><span><i class="dot dot--amber"></i>pontos de atenção</span><span><i class="dot dot--green"></i>avanços</span><span><i class="dot dot--gray"></i>ações sugeridas</span></div>
         <button class="btn btn--navy btn--sm" type="button" id="aiRun">Gerar de novo</button>
       </div>
       <div class="ai__grid">
@@ -365,29 +362,28 @@
   </div>
 </section>
 
-<!-- CICLO =================================================================== -->
-<section class="section cycle-sec" id="ciclo">
+<!-- AMOSTRA ================================================================ -->
+<section class="section cycle-sec" id="amostra">
   <div class="wrap">
     <div class="section__head">
-      <h2 class="h-l">Quanto mais lojas usam o Acompanha, mais preciso fica o Acerta.</h2>
-      <p class="lead">Os dados do Acerta vêm das lojas que usam o Acompanha, o app que lê as notas fiscais, monta o pedido e organiza a cotação com os representantes. Ao recomendar o Acompanha às lojas da sua rede, a sua indústria amplia a amostra do próprio recorte.</p>
+      <h2 class="h-l">Quanto maior a amostra, mais nítida a leitura.</h2>
+      <p class="lead">A precisão de cada recorte acompanha o número de lojas lidas. Arraste o controle e veja o mapa ganhar definição.</p>
     </div>
-    <div class="cycle" data-note="O ciclo como controle|No lugar de um diagrama, um controle direto: a pessoa ajusta a adesão e vê o mapa ficar mais preciso. O verde aparece só aqui, como cor do Acompanha.">
+    <div class="cycle" data-note="Precisão como controle|No lugar de um gráfico de margem de erro, um controle direto: a pessoa aumenta a amostra e vê o mapa ganhar definição. A ideia estatística vira percepção.">
       <div class="cycle__map">
         <canvas id="cycleCanvas" aria-hidden="true"></canvas>
-        <div class="cycle__pct"><b class="tnum" id="cyPct">30%</b><small>das lojas da sua base usando o Acompanha</small></div>
+        <p class="cycle__pct">simulação ilustrativa</p>
       </div>
       <div class="cycle__side">
-        <label class="cycle__label" for="cyRange">Lojas da sua base com Acompanha</label>
+        <label class="cycle__label" for="cyRange">Tamanho da amostra</label>
         <input type="range" id="cyRange" min="10" max="80" value="30" step="1">
+        <div class="cycle__ends"><span>menor</span><span>maior</span></div>
         <div class="cycle__stats">
-          <div class="cst"><small>Lojas na amostra do seu recorte</small><b class="tnum" id="cyStores">0</b></div>
-          <div class="cst"><small>Margem do share estadual</small><b class="tnum" id="cyErr">0</b></div>
-          <div class="cst"><small>Recortes estado × categoria com leitura confiável</small><b class="tnum" id="cyCuts">0</b><i class="cst__bar"><i id="cyCutsBar"></i></i></div>
-          <div class="cst cst--green"><small>Horas por ano devolvidas ao balcão das suas lojas</small><b class="tnum" id="cyHours">0</b></div>
+          <div class="cst"><small>Lojas lidas no recorte</small><i class="cst__bar"><i id="cyStores"></i></i></div>
+          <div class="cst"><small>Precisão do recorte</small><i class="cst__bar"><i id="cyErr"></i></i></div>
+          <div class="cst"><small>Recortes com leitura confiável</small><i class="cst__bar"><i id="cyCuts"></i></i></div>
         </div>
-        <p class="cycle__fine">Estimativa ilustrativa com dados de exemplo. As 175 horas por loja vêm da calculadora do Acompanha.</p>
-        <a class="btn btn--green" href="https://acompanha-umber.vercel.app" target="_blank" rel="noopener">Conhecer o Acompanha <svg class="arrow" width="18" height="18"><use href="#i-arrow"/></svg></a>
+        <p class="cycle__fine">Os mapas e as distribuições desta página são ilustrativos.</p>
       </div>
     </div>
   </div>
@@ -398,70 +394,39 @@
   <div class="wrap">
     <div class="section__head">
       <h2 class="h-l">Os dados de cada loja e de cada indústria ficam protegidos.</h2>
-      <p class="lead">Nenhuma indústria vê os números de outra, e nenhuma loja pode ser identificada. Estas são as etapas do tratamento, da nota fiscal ao indicador.</p>
+      <p class="lead">Nenhuma indústria vê os números de outra, e nenhuma loja pode ser identificada. Estes são os princípios do tratamento, da origem ao indicador.</p>
     </div>
     <div class="trust" id="trust">
       <article class="tcard">
-        <div class="tcard__vis tvis-anon" aria-hidden="true"><span data-scr="Casa Moura Materiais">Casa Moura Materiais</span><span data-scr="Depósito Silva & Filhos">Depósito Silva & Filhos</span><span data-scr="Constrular Campinas">Constrular Campinas</span></div>
+        <div class="tcard__vis tvis-anon" aria-hidden="true"><span data-scr="nome da loja">nome da loja</span><span data-scr="razão social">razão social</span><span data-scr="endereço">endereço</span></div>
         <h3>Anonimização na origem</h3>
-        <p>Identificação da loja e preço individual saem da base antes de qualquer análise. O que segue adiante são registros sem nome.</p>
+        <p>Tudo o que identifica uma loja sai da base antes de qualquer análise. O que segue adiante são registros sem nome.</p>
       </article>
       <article class="tcard">
         <div class="tcard__vis tvis-agg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
         <h3>Só agregados</h3>
-        <p>Todo número exibido resume muitas lojas. Nenhum indicador permite chegar a uma loja ou a um preço praticado por ela.</p>
+        <p>Todo indicador exibido resume muitas lojas. Nenhum deles permite chegar a uma loja específica.</p>
       </article>
       <article class="tcard">
-        <div class="tcard__vis tvis-own" aria-hidden="true"><span class="is-me">Alvenita · sua marca</span><span>Concorrente A</span><span>Concorrente B</span></div>
+        <div class="tcard__vis tvis-own" aria-hidden="true"><span class="is-me">sua marca</span><span>concorrente</span><span>concorrente</span></div>
         <h3>Cada indústria vê os próprios números</h3>
         <p>O seu desempenho aparece em detalhe só para você. O dos concorrentes chega por marca e por recorte, nunca por loja.</p>
       </article>
       <article class="tcard">
         <div class="tcard__vis tvis-law" aria-hidden="true"><svg width="40" height="40"><use href="#i-lock"/></svg><span>LGPD</span></div>
-        <h3>Base legal e consentimento</h3>
-        <p>As lojas autorizam a leitura das notas no Acompanha. O tratamento segue a LGPD, com finalidade definida e processos documentados.</p>
+        <h3>Conformidade com a LGPD</h3>
+        <p>O tratamento segue a LGPD, com base legal, finalidade definida e processos documentados.</p>
       </article>
       <article class="tcard">
         <div class="tcard__vis tvis-out" aria-hidden="true"><svg viewBox="0 0 200 70" preserveAspectRatio="none"><path class="out-line" d="M0 50 L25 46 L50 48 L75 42 L100 44 L125 38 L150 40 L175 34 L200 36"/><path class="out-spike" d="M100 44 L112 6 L125 38"/><circle class="out-dot" cx="112" cy="6" r="4"/></svg></div>
         <h3>Tratamento de outliers</h3>
-        <p>Compras atípicas, como uma obra pontual ou um erro de unidade, são detectadas e tratadas antes de entrar nas séries.</p>
+        <p>Valores atípicos são detectados e tratados antes de entrar nas séries, para que um evento isolado não distorça a leitura.</p>
       </article>
       <article class="tcard">
-        <div class="tcard__vis tvis-clean" aria-hidden="true"><span>NF-e 48.213</span><span class="x">NF-e 48.214 · cancelada</span><span class="x">NF-e 48.213 · duplicada</span><span>NF-e 48.219</span></div>
+        <div class="tcard__vis tvis-clean" aria-hidden="true"><span><span class="sk sk--t" style="--w:88%"></span></span><span class="x"><span class="sk sk--t" style="--w:70%"></span></span><span class="x"><span class="sk sk--t" style="--w:80%"></span></span><span><span class="sk sk--t" style="--w:64%"></span></span></div>
         <h3>Saneamento da base</h3>
-        <p>Notas canceladas, devoluções e duplicidades saem antes da conta. Unidades e descrições são padronizadas por produto base.</p>
+        <p>Registros duplicados, cancelados ou inconsistentes saem antes da conta, e as descrições são padronizadas por produto base.</p>
       </article>
-    </div>
-  </div>
-</section>
-
-<!-- RECORTE ================================================================= -->
-<section class="section recorte-sec" id="recorte">
-  <div class="wrap">
-    <div class="section__head">
-      <h2 class="h-l">Monte o seu recorte.</h2>
-      <p class="lead">A contratação é feita por categoria e por estado. Escolha as categorias que a sua indústria vende e os estados que quer acompanhar.</p>
-    </div>
-    <div class="recorte" data-note="Preço como escopo|A contratação combina categorias e estados, então não há tabela de planos. O configurador mostra o que a indústria passa a acompanhar, e o formulário chega preenchido com o recorte.">
-      <div class="recorte__pick">
-        <p class="recorte__lbl">Categorias</p>
-        <div class="cats" id="rcCats"></div>
-        <p class="recorte__lbl">Estados <span class="muted">clique no mapa ou escolha uma região</span></p>
-        <div class="regions" id="rcRegions"></div>
-        <svg class="recorte__map" id="rcMap" viewBox="0 0 613 639" role="group" aria-label="Selecione os estados"></svg>
-      </div>
-      <div class="recorte__sum">
-        <p class="recorte__formula"><b class="tnum" id="rcNC">2</b> categorias <span>×</span> <b class="tnum" id="rcNS">3</b> estados</p>
-        <div class="rsum">
-          <div><small>Market size no recorte</small><b class="tnum" id="rcMarket">R$ 0</b></div>
-          <div><small>Lojas compradoras mapeadas</small><b class="tnum" id="rcStores">0</b></div>
-          <div><small>Concorrentes monitorados</small><b class="tnum" id="rcComp">0</b></div>
-          <div><small>Produtos base acompanhados</small><b class="tnum" id="rcSku">0</b></div>
-        </div>
-        <p class="recorte__list" id="rcList"></p>
-        <a class="btn btn--navy" href="#demonstracao" id="rcGo">Receber proposta para este recorte <svg class="arrow" width="18" height="18"><use href="#i-arrow"/></svg></a>
-        <p class="cycle__fine">Valores de exemplo. A proposta considera o número de categorias e de estados.</p>
-      </div>
     </div>
   </div>
 </section>
@@ -471,12 +436,12 @@
   <div class="wrap faq-wrap">
     <div class="section__head"><h2 class="h-l">Perguntas frequentes</h2></div>
     <div class="faq" id="faq">
-      <details><summary>De onde vêm os dados? <svg><use href="#i-plus"/></svg></summary><div class="faq__a"><p>Das notas fiscais de compra das lojas de material de construção que usam o Acompanha. Cada nota registra o que a loja comprou, de quem, em que quantidade e por quanto, inclusive quando a compra é feita via distribuidor.</p></div></details>
-      <details><summary>Os meus concorrentes veem os meus números? <svg><use href="#i-plus"/></svg></summary><div class="faq__a"><p>Não. O seu desempenho detalhado é visível só para a sua indústria. Concorrentes aparecem por marca e por recorte, sempre agregados, e nenhuma loja ou preço individual é exposto.</p></div></details>
-      <details><summary>Com que frequência os dados são atualizados? <svg><use href="#i-plus"/></svg></summary><div class="faq__a"><p>As notas entram à medida que as lojas compram, e os indicadores são recalculados diariamente. O recorte padrão é mensal, com comparação ao período anterior.</p></div></details>
-      <details><summary>Como funciona a contratação? <svg><use href="#i-plus"/></svg></summary><div class="faq__a"><p>Por categoria e por estado. Uma indústria que vende três categorias e quer analisar cinco estados contrata essa combinação. É possível ampliar o recorte a qualquer momento.</p></div></details>
-      <details><summary>A análise de IA pode inventar números? <svg><use href="#i-plus"/></svg></summary><div class="faq__a"><p>A análise só usa os indicadores do recorte aberto e cada afirmação aponta para o número que a sustenta. Se não há dado suficiente, ela diz que não há.</p></div></details>
-      <details><summary>O que o Acompanha tem a ver com o Acerta? <svg><use href="#i-plus"/></svg></summary><div class="faq__a"><p>O Acompanha é o app de compras das lojas: lê as notas, monta o pedido e organiza a cotação. As notas que ele lê, anonimizadas e agregadas, são a matéria-prima do Acerta. Quanto mais lojas da sua rede usam o Acompanha, mais nítido fica o seu recorte.</p></div></details>
+      <details><summary>O que o Acerta mostra? <svg><use href="#i-plus"/></svg></summary><div class="faq__a"><p>O que acontece com o produto depois do sell-in: em que lojas ele está, como se posiciona frente às outras marcas e como isso muda por estado, categoria e período.</p></div></details>
+      <details><summary>Os meus concorrentes veem os meus números? <svg><use href="#i-plus"/></svg></summary><div class="faq__a"><p>Não. O desempenho detalhado de cada indústria é visível só para ela. Concorrentes aparecem por marca e por recorte, sempre agregados, e nenhuma loja é exposta.</p></div></details>
+      <details><summary>Com que frequência a leitura é atualizada? <svg><use href="#i-plus"/></svg></summary><div class="faq__a"><p>Os indicadores são recalculados com regularidade, e cada recorte pode ser comparado ao período anterior.</p></div></details>
+      <details><summary>Como funciona a contratação? <svg><use href="#i-plus"/></svg></summary><div class="faq__a"><p>O escopo é definido com cada indústria, a partir do que ela vende e de onde quer acompanhar. Os detalhes ficam para a demonstração.</p></div></details>
+      <details><summary>A análise de IA pode inventar números? <svg><use href="#i-plus"/></svg></summary><div class="faq__a"><p>A análise só usa os indicadores do recorte aberto, e cada afirmação aponta para o indicador que a sustenta. Se não há dado suficiente, ela diz que não há.</p></div></details>
+      <details><summary>Esta página mostra dados reais? <svg><use href="#i-plus"/></svg></summary><div class="faq__a"><p>Não. É uma página de conceito: as telas aparecem como estrutura, sem números, e os mapas e distribuições são ilustrativos.</p></div></details>
     </div>
   </div>
 </section>
@@ -486,15 +451,15 @@
   <div class="wrap cta__grid">
     <div class="cta__copy">
       <h2 class="h-l">Veja o Acerta com os dados da sua categoria.</h2>
-      <p class="lead">Na demonstração, de 40 minutos, abrimos o Acerta no recorte da sua indústria: market size, share, cobertura de lojas, radar e análise de IA.</p>
+      <p class="lead">Na demonstração, abrimos o Acerta no recorte da sua indústria, com as telas que esta página mostra em estrutura.</p>
     </div>
     <form class="form" id="ctaForm" novalidate>
       <div class="form__fields">
-        <label><span>Seu nome</span><input id="fNome" autocomplete="name" placeholder="Mariana Rocha" required></label>
-        <label><span>Indústria</span><input id="fEmp" autocomplete="organization" placeholder="Alvenita" required></label>
+        <label><span>Seu nome</span><input id="fNome" autocomplete="name" placeholder="Nome e sobrenome" required></label>
+        <label><span>Indústria</span><input id="fEmp" autocomplete="organization" placeholder="Nome da indústria" required></label>
         <label><span>Cargo</span><select id="fCargo"><option>Comercial</option><option>Trade marketing</option><option>Inteligência de mercado / BI</option><option>Diretoria</option><option>Outro</option></select></label>
-        <label><span>E-mail corporativo</span><input id="fMail" type="email" autocomplete="email" placeholder="mariana@alvenita.com.br" required></label>
-        <label class="form__wide"><span>Recorte de interesse</span><textarea id="fRecorte" rows="2">Pisos e Porcelanatos e Argamassas · SP, PR e SC</textarea></label>
+        <label><span>E-mail corporativo</span><input id="fMail" type="email" autocomplete="email" placeholder="nome@industria.com.br" required></label>
+        <label class="form__wide"><span>O que você quer acompanhar</span><textarea id="fRecorte" rows="2" placeholder="Categorias, regiões, concorrentes"></textarea></label>
         <button class="btn btn--light" type="submit">Agendar demonstração</button>
         <p class="form__fine">Página de portfólio: nada é enviado.</p>
       </div>
@@ -514,7 +479,7 @@
   <div class="wrap footer__row">
     <a class="logo" href="#top" aria-label="Acerta, início"><svg class="logo__full" viewBox="0 0 98 48" aria-hidden="true"><use href="#logo-full"/></svg></a>
     <p>Acerta · proposta v0.1 · Produto e design: lucas von</p>
-    <p class="muted">Dados de exemplo. Mapa: @svg-maps/brazil (CC BY 4.0).</p>
+    <p class="muted">Página conceitual: telas em estrutura e dados ilustrativos. Mapa: @svg-maps/brazil (CC BY 4.0).</p>
     <a href="#top" class="footer__top">Voltar ao topo</a>
   </div>
 </footer>

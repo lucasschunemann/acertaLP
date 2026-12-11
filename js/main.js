@@ -1,7 +1,8 @@
 /* ==========================================================================
    Acerta · Landing page
    Motion: GSAP + ScrollTrigger + SplitText + Flip, rolagem suave com Lenis.
-   O zoom é um palco único em canvas: a câmera desce do país à nota e volta.
+   O zoom é um palco único em canvas: a câmera desce do país à loja e volta.
+   Página conceitual: telas em estrutura (skeleton) e valores ilustrativos.
    ========================================================================== */
 (() => {
   'use strict';
@@ -14,15 +15,12 @@
   const ANIM = !document.documentElement.classList.contains('reduced');
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const nf = (v, d = 0) => v.toLocaleString('pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
-  const money = (mi) => (mi >= 1000 ? `R$ ${nf(mi / 1000, 2)} <em>bi</em>` : `R$ ${nf(mi, mi < 10 ? 1 : 0)} <em>mi</em>`);
-  const moneyTxt = (mi) => (mi >= 1000 ? `R$ ${nf(mi / 1000, 2)} bi` : `R$ ${nf(mi, mi < 10 ? 1 : 0)} mi`);
-  const joinPt = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} e ${a[a.length - 1]}`);
   const hash = (s) => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
   const rng = (seed) => { let a = typeof seed === 'string' ? hash(seed) : seed; return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
 
   gsap.registerPlugin(ScrollTrigger, SplitText, Flip);
 
-  const NAVY = '#183358', NAVY2 = '#2b4870', NAVY3 = '#5d7598', PALE = '#c2cdde', MAPF = '#eceef1', GREEN = '#10c28e';
+  const NAVY = '#183358', NAVY2 = '#2b4870', NAVY3 = '#5d7598', PALE = '#c2cdde', MAPF = '#eceef1';
 
   /* ------------------------------------------------------------------
      Mapa: caminhos, caixas e pontos de loja (semente fixa)
@@ -58,65 +56,10 @@
   }
 
   /* ------------------------------------------------------------------
-     Dados de exemplo (coerentes com o protótipo · mai/26)
+     Valores ilustrativos: só definem larguras e tons, nunca aparecem como número
      ------------------------------------------------------------------ */
-  const ST = {
-    sp: { m: 1870, share: 23.65, rank: 5, of: 16, l: 183, t: 479 },
-    go: { m: 1200, share: 21.84, rank: 5, of: 19, l: 185, t: 308 },
-    pr: { m: 1110, share: 21.30, rank: 4, of: 15, l: 142, t: 301 },
-    sc: { m: 870, share: 22.60, rank: 3, of: 14, l: 131, t: 240 },
-    rs: { m: 990, share: 17.05, rank: 6, of: 17, l: 120, t: 288 },
-    rj: { m: 1050, share: 13.48, rank: 7, of: 18, l: 98, t: 322 },
-    ba: { m: 760, share: 12.90, rank: 6, of: 13, l: 77, t: 251 },
-    pe: { m: 520, share: 13.62, rank: 5, of: 12, l: 64, t: 190 },
-    df: { m: 410, share: 15.61, rank: 4, of: 11, l: 52, t: 131 },
-  };
-  const OUTS = { mg: { m: 1640, sku: 37 } };
-  const CATS = [
-    { id: 'pis', name: 'Pisos e Porcelanatos', f: .34, cls: [['esm', 'Porcelanato Esmaltado', .46], ['pol', 'Porcelanato Polido', .24], ['cer', 'Piso Cerâmico', .2], ['tec', 'Porcelanato Técnico', .1]] },
-    { id: 'rev', name: 'Revestimentos', f: .21, cls: [['rce', 'Revestimento Cerâmico', .55], ['pas', 'Pastilhas', .25], ['r3d', 'Revestimento 3D', .2]] },
-    { id: 'arg', name: 'Argamassas', f: .24, cls: [['ac1', 'Argamassa Colante AC-I', .34], ['ac2', 'Argamassa Colante AC-II', .3], ['ac3', 'Argamassa Colante AC-III', .22], ['reb', 'Argamassa de Reboco', .14]] },
-    { id: 'rej', name: 'Rejuntes', f: .09, cls: [['rjc', 'Rejunte Cimentício', .5], ['rjf', 'Rejunte Flexível', .36], ['rje', 'Rejunte Epóxi', .14]] },
-    { id: 'imp', name: 'Impermeabilizantes', f: .12, cls: [['man', 'Manta Asfáltica', .42], ['ifx', 'Impermeabilizante Flexível', .38], ['adt', 'Aditivos', .2]] },
-  ];
-  const PRODUCT = { esm: 'Piso Acetinado 60×60', pol: 'Porcelanato Polido 80×80', cer: 'Piso Cerâmico 45×45', tec: 'Porcelanato Técnico 60×60', rce: 'Revestimento Branco 32×57', pas: 'Pastilha Cristal 2,5×2,5', r3d: 'Revestimento Ripado 3D', ac1: 'Argamassa AC-I 20 kg', ac2: 'Argamassa AC-II 20 kg', ac3: 'Argamassa AC-III 20 kg', reb: 'Argamassa de Reboco 20 kg', rjc: 'Rejunte Cinza 1 kg', rjf: 'Rejunte Flex 5 kg', rje: 'Rejunte Epóxi 1 kg', man: 'Manta Asfáltica 3 mm', ifx: 'Impermeabilizante Flexível 18 kg', adt: 'Aditivo Impermeabilizante 18 L' };
-
-  function cats(st) {
-    const s = ST[st];
-    return CATS.map((c) => {
-      const r = rng(st + c.id);
-      const t = Math.round(s.t * (.42 + r() * .42));
-      const o = { id: c.id, name: c.name, m: s.m * c.f, share: clamp(s.share + (r() - .5) * 14, 4, 46), rank: Math.max(1, Math.round(s.rank + (r() - .5) * 4)), of: s.of - 2 + Math.floor(r() * 3), t };
-      o.l = Math.min(t, Math.round(t * (.3 + r() * .4)));
-      if (st === 'sp' && c.id === 'pis') Object.assign(o, { m: 935, share: 19.4, rank: 4, of: 15, l: 211, t: 479 });
-      return o;
-    });
-  }
-  function classes(st, cid) {
-    const c = CATS.find((x) => x.id === cid), base = cats(st).find((x) => x.id === cid);
-    return c.cls.map(([id, name, f]) => {
-      const r = rng(st + cid + id);
-      const o = { id, name, m: base.m * f, share: clamp(base.share + (r() - .5) * 12, 3, 48), rank: Math.max(1, Math.round(base.rank + (r() - .5) * 3)), of: Math.max(4, base.of - 1 - Math.floor(r() * 3)), t: Math.round(base.t * (.6 + r() * .35)) };
-      o.l = Math.min(o.t, Math.round(o.t * (.25 + r() * .35)));
-      if (st === 'sp' && id === 'esm') Object.assign(o, { m: 777, share: 18.0, rank: 3, of: 14, l: 211, t: 479 });
-      return o;
-    });
-  }
-  function product(st, cid, cl) {
-    if (st === 'sp' && cl.id === 'esm') {
-      return { code: 'PB-3112', name: 'Piso Acetinado 60×60', desc: 'Acetinado · esmaltado', m: 8.7, pct: 10.9, share: 24.32, sold: 2.0, rank: 3, of: 5, l: 64, t: 98, cov: 64.2, dir: 95, skus: 3,
-        faixas: [['Faixa de menor preço', 'R$ 64,93 – R$ 81,35', 36, 27], ['Faixa de preço intermediário', 'R$ 81,35 – R$ 102,62', 50, 18], ['Faixa de maior preço', 'R$ 102,62 – R$ 120,71', 14, 55]],
-        lead: 'O mercado concentra o maior volume na faixa de preço intermediário (50%), enquanto a indústria concentra na faixa de maior preço (55%).' };
-    }
-    const r = rng(st + cid + cl.id + 'pb');
-    const m = cl.m * (.06 + r() * .08), share = clamp(cl.share + (r() - .5) * 14, 6, 52);
-    const a = 20 + Math.round(r() * 25), b = 30 + Math.round(r() * 30); const c = Math.max(5, 100 - a - b);
-    const ia = Math.round(clamp(a + (r() - .5) * 30, 5, 70)), ib = Math.round(clamp(b + (r() - .5) * 30, 5, 70)); const ic = Math.max(5, 100 - ia - ib);
-    const lo = 20 + r() * 60, s1 = lo * 1.25, s2 = s1 * 1.26, s3 = s2 * 1.18;
-    const t = 40 + Math.round(r() * 80), l = Math.round(t * (.3 + r() * .5));
-    return { code: `PB-${3000 + (hash(cl.id + st) % 900)}`, name: PRODUCT[cl.id], desc: cl.name, m, pct: 6 + r() * 10, share, sold: m * share / 100, rank: 1 + Math.floor(r() * 4), of: 5 + Math.floor(r() * 3), l, t, cov: l / t * 100, dir: Math.round(55 + r() * 40), skus: 2 + Math.floor(r() * 4),
-      faixas: [['Faixa de menor preço', `R$ ${nf(lo, 2)} – R$ ${nf(s1, 2)}`, a, ia], ['Faixa de preço intermediário', `R$ ${nf(s1, 2)} – R$ ${nf(s2, 2)}`, b, ib], ['Faixa de maior preço', `R$ ${nf(s2, 2)} – R$ ${nf(s3, 2)}`, c, ic]] };
-  }
+  const sk = (w, cls = '') => `<span class="sk${cls ? ` ${cls}` : ''}" style="--w:${typeof w === 'number' ? `${Math.round(w)}%` : w}"></span>`;
+  const vals = (key, n = 4) => { const r = rng(key); return Array.from({ length: n }, () => 18 + r() * 74); };
 
   /* ==================================================================
      ZOOM: hero + descida + subida
@@ -230,12 +173,11 @@
     /* ---------- timeline guiada pela rolagem ---------- */
     const E = ANIM ? 'power2.inOut' : 'steps(1)';
     const caps = $$('.cap'), crumbs = $$('#zoomCrumbs li'), scaleLis = $$('#zoomScale li');
-    const ratio = $('#zoomRatio'), notes = $('#notesCount');
+    const ratio = $('#zoomRatio');
     const cam = (name, at, dur, ease = E) => tl.to(C, { x: () => kf(name).x, y: () => kf(name).y, k: () => kf(name).k, ax: () => kf(name).ax, ay: () => kf(name).ay, duration: dur, ease }, at);
     const capIn = (i, at) => tl.fromTo(caps[i], { autoAlpha: 0, y: ANIM ? 24 : 0 }, { autoAlpha: 1, y: 0, duration: .35, ease: 'power2.out' }, at);
     const capOut = (i, at) => tl.to(caps[i], { autoAlpha: 0, y: ANIM ? -24 : 0, duration: .3, ease: 'power2.in' }, at);
     const nfRows = $$('.nf__row:not(.nf__row--hd)'), hit = $('[data-line="hit"]'), rival = $('[data-line="rival"]');
-    const notesN = { n: 0 };
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: { trigger: '#zoom', start: 'top top', end: () => `+=${innerHeight * (DESKTOP() ? 9 : 8)}`, pin: '#zoomStage', scrub: ANIM ? .8 : true, anticipatePin: 1, invalidateOnRefresh: true, onRefreshInit: resize },
@@ -272,7 +214,6 @@
       .set(R, { litOn: 1 }, 8.3)
       .fromTo(R, { lit: 0 }, { lit: 760, duration: 1.4, ease: 'power1.in' }, 8.4);
     cam('br', 8.3, 1.0, ANIM ? 'power3.inOut' : E);
-    tl.to(notesN, { n: 2418903, duration: 1.3, ease: 'power2.in', onUpdate: () => { notes.textContent = nf(Math.round(notesN.n)); } }, 8.5);
     capIn(6, 8.6); capOut(6, 10.0);
     capIn(7, 10.1); capOut(7, 10.8);
     tl.to('#zoomScale', { autoAlpha: 0, duration: .3 }, 10.0)
@@ -280,11 +221,7 @@
       .to(R, { litOn: 0, duration: .6 }, 10.6)
       .fromTo('#dashCard', { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: .6, ease: 'power3.out' }, 10.95);
     cam('dash', 10.85, .8, ANIM ? 'power3.inOut' : E);
-    $$('#dashCard [data-count]').forEach((el, i) => {
-      const o = { v: 0 }, to = +el.dataset.count, dec = +el.dataset.dec, pre = el.dataset.pre || '';
-      el.textContent = pre + nf(to, dec);
-      tl.fromTo(o, { v: 0 }, { v: to, duration: .7, ease: 'power2.out', onUpdate: () => { el.textContent = pre + nf(o.v, dec); } }, 11.1 + i * .08);
-    });
+    tl.from('#dashCard .kpi .sk--xl, #dashCard .dash__title .sk', { scaleX: 0, transformOrigin: 'left', duration: .6, stagger: .06, ease: 'power3.out' }, 11.1);
     tl.from('#dashCard .kpi__bar > i', { scaleX: 0, transformOrigin: 'left', duration: .6, stagger: .1 }, 11.3)
       .from('#dashCard .dl__row', { opacity: 0, x: 20, duration: .4, stagger: .08 }, 11.3)
       .to({}, { duration: .9 }, 11.9);
@@ -314,14 +251,14 @@
   })();
 
   /* ==================================================================
-     TESTE: onde foi parar o seu produto?
+     TESTE: estimativa da fábrica ao lado do lugar do dado medido
      ================================================================== */
   (() => {
     const qs = $$('.q'), steps = $$('#quizSteps li'), range = $('#q1'), out = $('#q1Out'), dots = $('#q1Dots');
     const A = [null, null, null];
-    dots.innerHTML = Array.from({ length: 98 }, () => '<i></i>').join('');
+    dots.innerHTML = Array.from({ length: 100 }, () => '<i></i>').join('');
     const cells = $$('i', dots);
-    const paint = () => { const v = +range.value; out.textContent = v; range.style.setProperty('--p', `${v / 98 * 100}%`); cells.forEach((c, i) => c.classList.toggle('on', i < v)); };
+    const paint = () => { const v = +range.value; out.textContent = `${v}%`; range.style.setProperty('--p', `${v}%`); cells.forEach((c, i) => c.classList.toggle('on', i < v)); };
     range.addEventListener('input', paint); paint();
     function go(n) {
       const cur = qs.find((q) => q.classList.contains('is-on')), next = qs[n];
@@ -339,22 +276,18 @@
     $$('.q[data-q="2"] .opt').forEach((b) => b.addEventListener('click', () => { A[2] = +b.dataset.v; result(); go(3); }));
     $('[data-q-reset]').addEventListener('click', () => { A.fill(null); range.value = 40; paint(); go(0); });
 
-    const bar = (lbl, v, txt, real) => `<div class="rbar${real ? ' rbar--real' : ''}"><span>${lbl}</span><i><i data-w="${v}"></i></i><span>${txt}</span></div>`;
+    // a estimativa aparece com valor; o dado medido aparece como estrutura, à espera
+    const guess = (lbl, w, txt) => `<div class="rbar"><span>${lbl}</span><i><i data-w="${w}"></i></i><span>${txt}</span></div>`;
+    const measured = () => `<div class="rbar rbar--real"><span>medido</span><i class="rbar__wait"><i></i></i>${sk('70%', 'sk--t sk--ink')}</div>`;
     function result() {
-      const ok1 = Math.abs(A[0] - 64) <= 6, ok2 = A[1] === 1, ok3 = A[2] === 3;
-      const score = [ok1, ok2, ok3].filter(Boolean).length;
-      $('#quizScore').textContent = `Você acertou ${score} de 3.`;
-      const fx = ['menor preço', 'intermediária', 'maior preço'], mk = [36, 50, 14], ind = [27, 18, 55];
-      const i1 = A[0] < 64 ? `O produto está em mais lojas do que você estimou. O Acerta mostra quais são.` : A[0] > 64 ? `O produto está em menos lojas do que você estimou: 34 lojas compram o mesmo produto de concorrentes.` : 'Acertou. O Acerta mostra também quais são essas 64 lojas.';
+      const fx = ['menor preço', 'intermediária', 'maior preço'];
       $('#quizRes').innerHTML = `
-        <div class="ritem"><div class="ritem__hd"><b>Cobertura de lojas</b><span class="ritem__ok ${ok1 ? 'yes' : 'no'}">${ok1 ? 'Acertou' : 'Errou'}</span></div>
-          <div class="ritem__bars">${bar('seu chute', A[0] / 98 * 100, `${A[0]} lojas`)}${bar('as notas', 64 / 98 * 100, '64 lojas', true)}</div><p>${i1}</p></div>
-        <div class="ritem"><div class="ritem__hd"><b>Faixa de preço do mercado</b><span class="ritem__ok ${ok2 ? 'yes' : 'no'}">${ok2 ? 'Acertou' : `Errou · você disse ${fx[A[1]]}`}</span></div>
-          <div class="ritem__bars">${fx.map((f, i) => bar(f, mk[i], `${mk[i]}% · ${ind[i]}%`, i === 1)).join('')}</div>
-          <p>O mercado concentra 50% do volume na faixa intermediária. A sua indústria concentra 55% das vendas na faixa de maior preço.</p></div>
-        <div class="ritem"><div class="ritem__hd"><b>Ranking no produto</b><span class="ritem__ok ${ok3 ? 'yes' : 'no'}">${ok3 ? 'Acertou' : `Errou · você disse ${A[2]}º`}</span></div>
-          <div class="ritem__bars">${bar('seu chute', (6 - A[2]) / 5 * 100, `${A[2]}º de 5`)}${bar('as notas', 60, '3º de 5', true)}</div>
-          <p>A sua indústria é a 3ª de 5, com 24,32% de share e R$ 2,0 mi vendidos. O 2º lugar tem 4 p.p. a mais.</p></div>`;
+        <div class="ritem"><div class="ritem__hd"><b>Cobertura de lojas</b><span>sua estimativa: ${A[0]}%</span></div>
+          <div class="ritem__bars">${guess('estimativa', A[0], `${A[0]}%`)}${measured()}</div><p>O Acerta mede a cobertura e mostra em quais lojas o produto chega pelas mãos de concorrentes.</p></div>
+        <div class="ritem"><div class="ritem__hd"><b>Faixa de preço do mercado</b><span>sua estimativa: ${fx[A[1]]}</span></div>
+          <div class="ritem__bars">${guess('estimativa', [28, 58, 88][A[1]], fx[A[1]])}${measured()}</div><p>O Acerta compara, faixa por faixa, onde o mercado concentra o volume e onde a sua indústria concentra as vendas.</p></div>
+        <div class="ritem"><div class="ritem__hd"><b>Ranking no produto</b><span>sua estimativa: ${A[2]}º</span></div>
+          <div class="ritem__bars">${guess('estimativa', (6 - A[2]) / 5 * 100, `${A[2]}º`)}${measured()}</div><p>O Acerta mostra a posição e a distância para quem está logo à frente.</p></div>`;
       requestAnimationFrame(() => $$('#quizRes [data-w]').forEach((el, i) => {
         if (ANIM) gsap.to(el, { width: `${el.dataset.w}%`, duration: 1.1, ease: 'expo.out', delay: .4 + i * .06 });
         else el.style.width = `${el.dataset.w}%`;
@@ -363,78 +296,84 @@
   })();
 
   /* ==================================================================
-     PRODUTO: drill-down vivo
+     PRODUTO: drill-down em estrutura (skeleton), navegação real
      ================================================================== */
   const explorer = (() => {
     const map = $('#exMap'), tip = $('#exTip'), table = $('#exTable'), kpisEl = $('#exKpis');
     const S = { level: 'br', st: null, cat: null, sort: 'dom' };
     const ns = 'http://www.w3.org/2000/svg';
-    const shade = (share) => { const t = clamp((share - 11) / 14, 0, 1); const a = [194, 205, 222], b = [24, 51, 88]; return `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], t))).join(',')})`; };
+    const SORTS = ['dom', 'opp', 'size', 'exp'];
+    const INT = Object.fromEntries(STATES.map((s) => [s.id, rng(`int${s.id}`)()]));
+    const shade = (t) => { const a = [214, 221, 232], b = [24, 51, 88]; return `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], t))).join(',')})`; };
+    const TOP = [...STATES].sort((a, b) => (WEIGHT[b.id] + INT[b.id] * 6) - (WEIGHT[a.id] + INT[a.id] * 6)).slice(0, 9).map((s) => s.id);
     STATES.forEach((s) => {
       const p = document.createElementNS(ns, 'path'); p.setAttribute('d', s.d); p.dataset.id = s.id;
-      if (ST[s.id]) { p.classList.add('in'); p.setAttribute('tabindex', '0'); p.setAttribute('role', 'button'); p.setAttribute('aria-label', s.name); }
-      else p.classList.add('out');
-      if (OUTS[s.id]) p.classList.add('hint');
-      map.appendChild(p); s.ex = p;
+      p.classList.add('in'); p.setAttribute('tabindex', '0'); p.setAttribute('role', 'button'); p.setAttribute('aria-label', s.name);
+      map.appendChild(p);
     });
     const paths = $$('path', map);
 
     function colorMap() {
       paths.forEach((p) => {
-        const id = p.dataset.id, d = ST[id];
+        const id = p.dataset.id;
         p.classList.toggle('dim', S.level !== 'br' && id !== S.st);
-        p.style.fill = d ? (S.level === 'br' || id === S.st ? (S.level === 'br' ? shade(d.share) : '#183358') : '') : '';
+        p.style.fill = S.level === 'br' ? shade(INT[id]) : id === S.st ? NAVY : '';
       });
       const vb = S.level === 'br' ? [0, 0, 613, 639] : (() => { const b = SBY[S.st].box, pad = Math.max(b.w, b.h) * .35; return [b.x - pad, b.y - pad, b.w + pad * 2, b.h + pad * 2]; })();
       if (ANIM) gsap.to(map, { attr: { viewBox: vb.join(' ') }, duration: 1, ease: 'expo.inOut' }); else map.setAttribute('viewBox', vb.join(' '));
     }
-
     map.addEventListener('pointermove', (e) => {
       const p = e.target.closest('path'); if (!p) { tip.style.opacity = 0; return; }
-      const id = p.dataset.id, s = SBY[id], d = ST[id], o = OUTS[id];
       const r = map.parentElement.getBoundingClientRect();
-      tip.innerHTML = d ? `<b>${s.name}</b>${moneyTxt(d.m)} · share ${nf(d.share, 2)}%` : o ? `<b>${s.name} · fora do plano</b>${o.sku} SKUs seus com giro` : `<b>${s.name}</b>fora do plano`;
+      tip.innerHTML = `<b>${esc(SBY[p.dataset.id].name)}</b>clique para abrir o estado`;
       tip.style.left = `${e.clientX - r.left}px`; tip.style.top = `${e.clientY - r.top}px`; tip.style.opacity = 1;
     });
     map.addEventListener('pointerleave', () => { tip.style.opacity = 0; });
-    const pick = (p) => { if (p && ST[p.dataset.id]) setLevel('st', p.dataset.id); };
+    const pick = (p) => { if (p) setLevel('st', p.dataset.id); };
     map.addEventListener('click', (e) => pick(e.target.closest('path')));
     map.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e.target.closest('path')); } });
 
-    const kpi = (l, n, dec, pre, suf, sub, extra = '') => `<div class="kpi"><small>${l}</small><b>${pre}<span data-n="${n}" data-d="${dec}">${nf(n, dec)}</span>${suf}</b><span class="kpi__sub">${sub}</span>${extra}</div>`;
-    const barX = (w) => `<i class="kpi__bar"><i style="--w:${w}%"></i></i>`;
+    const key = () => [S.level, S.st, S.cat].join('.');
+    const KPI_L = ['Market size', 'Ranking', 'Share', 'Cobertura de lojas'];
     function renderKpis() {
-      let html;
-      if (S.level === 'br') html = kpi('Market size', 14.42, 2, 'R$ ', ' <em>bi</em>', 'compras do mercado no recorte', barX(13)) + kpi('Ranking', 5, 0, '', 'º <em>de 11</em>', 'indústrias ativas no recorte', '<span class="pill pill--good">3 posições</span>') + kpi('Share de mercado', 15.24, 2, '', '%', 'do volume financeiro total', '<span class="pill pill--good">+0,21 p.p.</span>') + kpi('Lojas atendidas', 1668, 0, '', ' <em>/ 3.887</em>', 'lojas compradoras · lojas atendidas', barX(43));
-      else {
-        const d = S.level === 'st' ? { ...ST[S.st] } : cats(S.st).find((c) => c.id === S.cat);
-        const big = d.m >= 1000;
-        html = kpi('Market size', big ? d.m / 1000 : d.m, big ? 2 : 0, 'R$ ', big ? ' <em>bi</em>' : ' <em>mi</em>', 'total transacionado no recorte', barX(d.share)) + kpi('Ranking', d.rank, 0, '', `º <em>de ${d.of}</em>`, 'indústrias no recorte') + kpi('Seu share', d.share, 2, '', '%', 'do volume financeiro', `<span class="pill ${d.share > 18 ? 'pill--good' : 'pill--bad'}">${d.share > 18 ? '+' : '−'}${nf(Math.abs(d.share - 18) / 6, 2)} p.p.</span>`) + kpi('Cobertura de lojas', d.l / d.t * 100, 1, '', ' <em>%</em>', `${d.l} de ${d.t} lojas`, barX(d.l / d.t * 100));
+      const v = vals(`k${key()}`, 8);
+      kpisEl.innerHTML = KPI_L.map((l, i) => `<div class="kpi"><small>${l}</small>${sk(30 + v[i] * .5, 'sk--xl')}${sk(50 + v[i + 4] * .4, 'sk--t')}<i class="kpi__bar"><i style="--w:${Math.round(v[i + 4])}%"></i></i></div>`).join('');
+      if (ANIM) {
+        gsap.from($$('.sk--xl', kpisEl), { scaleX: 0, transformOrigin: 'left', duration: .9, stagger: .06, ease: 'expo.out' });
+        gsap.from($$('.kpi__bar > i', kpisEl), { scaleX: 0, transformOrigin: 'left', duration: 1.1, stagger: .06, ease: 'expo.out', delay: .1 });
       }
-      kpisEl.innerHTML = html;
-      if (ANIM) $$('[data-n]', kpisEl).forEach((el) => { const to = +el.dataset.n, dec = +el.dataset.d, o = { v: 0 }; gsap.to(o, { v: to, duration: 1, ease: 'expo.out', onUpdate: () => { el.textContent = nf(o.v, dec); } }); });
     }
 
-    const head = (a) => `<div class="trow trow--hd"><span>${a}</span><span>Market size</span><span>Indústria</span><span>Share</span><span>Lojas</span></div>`;
-    const row = (key, name, d, uf = '') => `<button type="button" class="trow" data-k="${key}"><span class="trow__name">${uf ? `<span class="trow__uf">${uf}</span>` : ''}<em>${esc(name)}</em></span><span>${moneyTxt(d.m)}</span><span>${moneyTxt(d.m * d.share / 100)}</span><span class="trow__share"><b>${nf(d.share, 2)}%</b><small>${d.rank}º de ${d.of}</small></span><span>${d.l} / ${d.t}</span></button>`;
-    function renderTable() {
-      let html = '';
-      if (S.level === 'br') {
-        const rows = Object.entries(ST).map(([id, d]) => ({ id, d }));
-        const key = { dom: (r) => -r.d.share, opp: (r) => -r.d.m * (1 - r.d.share / 100), size: (r) => -r.d.m, exp: (r) => -(r.d.t - r.d.l) }[S.sort];
-        rows.sort((a, b) => key(a) - key(b));
-        const outRow = `<div class="trow trow--out"><span class="trow__name"><span class="trow__uf">MG</span><em>Minas Gerais</em> <span class="tag-out">fora do plano</span></span><span class="trow__out">${OUTS.mg.sku} SKUs seus com giro →</span></div>`;
-        const items = rows.map((r) => row(r.id, SBY[r.id].name, r.d, r.id.toUpperCase()));
-        const pos = { dom: 1, opp: 0, size: 2, exp: 3 }[S.sort];
-        items.splice(pos, 0, outRow);
-        html = head('Estado') + items.join('');
-      } else if (S.level === 'st') {
-        html = head('Categoria') + cats(S.st).map((c) => row(c.id, c.name, c)).join('');
-      } else {
-        html = head('Classificação') + classes(S.st, S.cat).map((c) => row(c.id, c.name, c)).join('');
+    const head = (a) => `<div class="trow trow--hd"><span>${a}</span><span>indicador</span>${sk('64%', 'sk--t')}${sk('64%', 'sk--t')}</div>`;
+    function rowsFor() {
+      if (S.level === 'br') return TOP.map((id) => ({ k: id, uf: id.toUpperCase(), v: vals(`r${id}`) }));
+      const n = S.level === 'st' ? 5 : 4;
+      return Array.from({ length: n }, (_, i) => ({ k: `${S.level}${i}`, uf: '', v: vals(`r${key()}${i}`) }));
+    }
+    let rowEls = {};
+    function renderTable(animate = true) {
+      const rows = rowsFor(), si = SORTS.indexOf(S.sort);
+      const label = S.level === 'br' ? 'Estado' : S.level === 'st' ? 'Categoria' : 'Classificação';
+      table.innerHTML = head(label) + rows.map((r) => `<button type="button" class="trow" data-k="${r.k}" aria-label="${r.uf ? esc(SBY[r.k].name) : `${label} ${r.k.slice(-1) * 1 + 1}`}">
+        <span class="trow__name">${r.uf ? `<span class="trow__uf">${r.uf}</span>` : '<span class="sk sk--uf"></span>'}${sk(46 + r.v[1] * .45, 'sk--t')}</span>
+        <span class="trow__meter"><i style="--w:${Math.round(r.v[si])}%"></i></span>${sk(50 + r.v[2] * .4, 'sk--t')}${sk(40 + r.v[3] * .5, 'sk--t')}</button>`).join('');
+      rowEls = Object.fromEntries($$('button.trow', table).map((b) => [b.dataset.k, b]));
+      sortRows(false);
+      if (animate && ANIM) {
+        gsap.from($$('button.trow', table), { y: 14, opacity: 0, duration: .55, stagger: .035, ease: 'expo.out' });
+        gsap.from($$('.trow__meter > i', table), { scaleX: 0, transformOrigin: 'left', duration: 1, stagger: .04, ease: 'expo.out', delay: .1 });
       }
-      table.innerHTML = html;
-      if (ANIM) gsap.from($$('.trow:not(.trow--hd)', table), { y: 14, opacity: 0, duration: .55, stagger: .035, ease: 'expo.out' });
+    }
+    // a ordenação reorganiza as linhas pela barra do indicador escolhido (FLIP)
+    function sortRows(animate = true) {
+      const si = SORTS.indexOf(S.sort), rows = rowsFor();
+      const state = animate && ANIM ? Flip.getState($$('button.trow', table)) : null;
+      rows.sort((a, b) => b.v[si] - a.v[si]).forEach((r) => {
+        const el = rowEls[r.k]; table.appendChild(el);
+        const m = $('.trow__meter > i', el);
+        if (state) gsap.to(m, { width: `${Math.round(r.v[si])}%`, duration: .8, ease: 'expo.out' }); else m.style.width = `${Math.round(r.v[si])}%`;
+      });
+      if (state) Flip.from(state, { duration: .7, ease: 'power3.inOut' });
     }
     table.addEventListener('click', (e) => {
       const b = e.target.closest('button.trow'); if (!b) return;
@@ -444,22 +383,22 @@
     });
 
     function renderHead() {
-      const stN = S.st && SBY[S.st].name, catN = S.cat && CATS.find((c) => c.id === S.cat).name;
+      const stN = S.st && SBY[S.st].name;
       const parts = [['br', 'Brasil']];
       if (S.st) parts.push(['st', stN]);
-      if (S.cat) parts.push(['cat', catN]);
+      if (S.cat) parts.push(['cat', 'Categoria']);
       $('#exCrumbs').innerHTML = parts.map(([k, n], i) => (i < parts.length - 1 ? `<button type="button" data-up="${k}">${esc(n)}</button><span class="sep">/</span>` : `<span>${esc(n)}</span>`)).join('');
-      $('#exTitle').textContent = S.level === 'br' ? 'Visão nacional' : S.level === 'st' ? stN : catN;
+      $('#exTitle').textContent = S.level === 'br' ? 'Visão nacional' : S.level === 'st' ? stN : 'Categoria';
       const x = '<svg><use href="#i-x"/></svg>';
-      $('#exChips').innerHTML = '<span class="chip">mai/26 · mensal</span><span class="chip">todas as marcas</span><span class="chip">todos os concorrentes</span>' + (S.st ? `<button type="button" class="chip chip--on" data-up="br">${esc(stN)} ${x}</button>` : '') + (S.cat ? `<button type="button" class="chip chip--on" data-up="st">${esc(catN)} ${x}</button>` : '');
+      $('#exChips').innerHTML = sk('92px', 'sk--pill') + sk('116px', 'sk--pill') + sk('104px', 'sk--pill') + (S.st ? `<button type="button" class="chip chip--on" data-up="br">${esc(stN)} ${x}</button>` : '') + (S.cat ? `<button type="button" class="chip chip--on" data-up="st">Categoria ${x}</button>` : '');
       $('#exHint').textContent = S.level === 'br' ? 'clique em um estado no mapa ou na lista para descer um nível' : S.level === 'st' ? 'escolha uma categoria para ver as classificações' : 'abra uma classificação para ver o produto base';
-      $('#exSort').style.display = S.level === 'br' ? '' : 'none';
+      $('#exSort').style.display = '';
       if (ANIM) gsap.from('#exTitle', { yPercent: 40, opacity: 0, duration: .7, ease: 'expo.out' });
     }
     document.addEventListener('click', (e) => { const u = e.target.closest('[data-up]'); if (!u || !u.closest('#app')) return; if (u.dataset.up === 'br') setLevel('br'); else if (u.dataset.up === 'st') setLevel('st', S.st); });
     $$('#exSort button').forEach((b) => b.addEventListener('click', () => {
       $$('#exSort button').forEach((x) => x.classList.toggle('is-on', x === b));
-      S.sort = b.dataset.sort; renderTable();
+      S.sort = b.dataset.sort; sortRows(true);
     }));
 
     function setLevel(level, st = null, cat = null) {
@@ -468,32 +407,23 @@
     }
 
     const drawer = $('#drawer');
+    const dcell = (l, v, bar = true) => `<div class="dcell"><small>${l}</small>${sk(36 + v * .5, 'sk--xl')}${bar ? `<i class="kpi__bar"><i style="--w:${Math.round(v)}%"></i></i>` : ''}${sk(50 + v * .3, 'sk--t')}</div>`;
     function openDrawer(cid) {
-      const cl = classes(S.st, S.cat).find((c) => c.id === cid), p = product(S.st, S.cat, cl);
-      const catN = CATS.find((c) => c.id === S.cat).name;
-      $('#drCrumbs').innerHTML = `Categoria: <b>${esc(catN)}</b> › Classificação: <b>${esc(cl.name)}</b> › Produto base`;
-      $('#drTitle').textContent = p.name;
-      $('#drMeta').textContent = `${p.code} · ${p.desc} · ${SBY[S.st].name} · mai/25 → mai/26 · valor nota`;
-      const skuNames = ['Areia Cinza A', 'Basalto Gris A', 'Cais Gray A', 'Duna Mate B', 'Nevoa Branco A'];
+      const v = vals(`d${key()}${cid}`, 12);
+      $('#drCrumbs').innerHTML = 'Categoria › Classificação › <b>Produto base</b>';
+      $('#drTitle').textContent = 'Produto base';
+      $('#drMeta').innerHTML = sk('80px', 'sk--t') + sk('140px', 'sk--t') + sk('96px', 'sk--t');
       $('#drBody').innerHTML = `
-        <div class="dcard"><div class="dcard__hd">Mercado</div><div class="dgrid">
-          <div class="dcell"><small>Market size do produto</small><b>R$ ${nf(p.m, 1)} <em>mi</em></b><p>${nf(p.pct, 1)}% do total da classificação</p></div>
-          <div class="dcell"><small>Share da indústria</small><b>${nf(p.share, 2)}%</b><i class="kpi__bar"><i style="--w:${p.share * 2}%"></i></i><p class="lnk">R$ ${nf(p.sold, 1)} mi vendidos pela indústria</p></div>
-          <div class="dcell"><small>Ranking no produto</small><b>${p.rank}º <em>de ${p.of}</em></b><p>posição entre os ${p.of} concorrentes ativos no produto</p></div></div></div>
-        <div class="dcard"><div class="dcard__hd">Distribuição</div><div class="dgrid dgrid--4">
-          <div class="dcell"><small>Lojas atendidas</small><b>${p.l} / ${p.t}</b><p>lojas da indústria · lojas do produto</p></div>
-          <div class="dcell"><small>Cobertura de lojas</small><b>${nf(p.cov, 1)}%</b><i class="kpi__bar"><i style="--w:${p.cov}%"></i></i></div>
-          <div class="dcell"><small>Canal de vendas</small><b>${p.dir}% <em>direto</em></b><i class="kpi__bar"><i style="--w:${p.dir}%"></i></i><p class="lnk">${100 - p.dir}% indireto</p></div>
-          <div class="dcell"><small>SKUs da indústria</small><b>${p.skus}</b></div></div>
-          <div class="skus">${Array.from({ length: p.skus }, (_, i) => `<div class="sku"><i></i><span>${esc(p.name.split(' ').slice(0, 2).join(' '))} ${skuNames[i]} · Alvenita</span><span>78912345000${17 + i * 7}</span></div>`).join('')}</div></div>
+        <div class="dcard"><div class="dcard__hd">Mercado</div><div class="dgrid">${dcell('Market size do produto', v[0], false)}${dcell('Share da indústria', v[1])}${dcell('Ranking no produto', v[2], false)}</div></div>
+        <div class="dcard"><div class="dcard__hd">Distribuição</div><div class="dgrid dgrid--4">${dcell('Lojas atendidas', v[3], false)}${dcell('Cobertura de lojas', v[4])}${dcell('Canal de vendas', v[5])}${dcell('SKUs da indústria', v[6], false)}</div>
+          <div class="skus">${[0, 1, 2].map((i) => `<div class="sku"><i></i>${sk(50 + v[7 + i] * .4, 'sk--t')}${sk('92px', 'sk--t')}</div>`).join('')}</div></div>
         <div class="dcard"><div class="dcard__hd">Faixas de preço</div>
-          ${p.lead ? `<p class="faixas__lead">${p.lead}</p>` : ''}
-          <div class="faixas"><div class="frow frow--hd"><span>Faixa</span><span class="frow__range">Intervalo</span><span>Mercado vs. indústria</span><span class="frow__d">Δ p.p.</span></div>
-          ${p.faixas.map(([n, r, m, i]) => `<div class="frow"><span>${n}</span><span class="frow__range">${r}</span><span class="frow__bars"><span class="frow__bar"><span>mercado</span><i><i style="--w:${m}%"></i></i><b>${m}%</b></span><span class="frow__bar frow__bar--ind"><span>indústria</span><i><i style="--w:${i}%"></i></i><b>${i}%</b></span></span><span class="frow__d">${i - m > 0 ? '+' : '−'}${nf(Math.abs(i - m), 1)}</span></div>`).join('')}</div></div>`;
+          <div class="faixas"><div class="frow frow--hd"><span>Faixa</span><span>Mercado vs. indústria</span></div>
+          ${['Menor preço', 'Intermediária', 'Maior preço'].map((n, i) => `<div class="frow"><span>${n}</span><span class="frow__bars"><span class="frow__bar"><span>mercado</span><i><i style="--w:${Math.round(v[i + 8] * .8)}%"></i></i></span><span class="frow__bar frow__bar--ind"><span>indústria</span><i><i style="--w:${Math.round(v[(i + 9) % 12] * .8)}%"></i></i></span></span></div>`).join('')}</div></div>`;
       drawer.classList.add('is-open'); drawer.setAttribute('aria-hidden', 'false');
       if (ANIM) {
         gsap.from($$('.dcard', drawer), { y: 40, opacity: 0, duration: .8, stagger: .08, ease: 'expo.out', delay: .15 });
-        gsap.from($$('.kpi__bar > i, .frow__bar i > i', drawer), { scaleX: 0, transformOrigin: 'left', duration: 1, stagger: .03, ease: 'expo.out', delay: .4 });
+        gsap.from($$('.kpi__bar > i, .frow__bar i > i, .dcell .sk--xl', drawer), { scaleX: 0, transformOrigin: 'left', duration: 1, stagger: .03, ease: 'expo.out', delay: .4 });
       }
       $('.drawer__x').focus({ preventScroll: true });
     }
@@ -507,52 +437,27 @@
   })();
 
   /* ==================================================================
-     RADAR + IA (o mesmo recorte comanda os dois)
+     RADAR + IA (o mesmo recorte comanda os dois; marcas sem nome)
      ================================================================== */
-  const RADAR = {
-    sc: { label: 'Santa Catarina · Argamassa Colante', avg: 65, rows: [['Pedramix', 30, 54, 82], ['Alvenita', 23, 42, 76], ['Liganorte', 18, 36, 70], ['Colatto', 13, 28, 62], ['Unimassa', 11, 23, 56], ['Vedraz', 9, 19, 45], ['Cimbra', 8, 16, 39], ['Nortecola', 7, 13, 30]] },
-    pr: { label: 'Paraná · Argamassa Colante', avg: 66, rows: [['Alvenita', 31, 58, 84], ['Pedramix', 24, 47, 79], ['Colatto', 15, 33, 58], ['Liganorte', 12, 30, 66], ['Nortecola', 7, 18, 41], ['Unimassa', 5, 15, 52], ['Cimbra', 4, 12, 37], ['Vedraz', 2, 9, 44]] },
-    sp: { label: 'São Paulo · Rejunte', avg: 63, rows: [['Colatto', 27, 51, 72], ['Pedramix', 22, 45, 81], ['Unimassa', 16, 34, 60], ['Alvenita', 14, 37, 77], ['Liganorte', 9, 26, 64], ['Vedraz', 6, 19, 49], ['Nortecola', 4, 14, 33], ['Cimbra', 2, 9, 41]] },
-  };
-  const AI = {
-    sc: {
-      kpis: [['share', 'Seu share', '18,0%', 'média do recorte · mai/26'], ['top1', 'Líder nas lojas', '23%', 'Pedramix lidera em 30%'], ['top3', 'Presença no Top 3', '42%', '+5 p.p. desde fev/26'], ['canal', 'Canal direto', '76%', '24% via distribuidor']],
-      groups: [
-        ['Pontos de atenção', 'amber', [['A Alvenita lidera em 23% das lojas, 7 p.p. atrás da Pedramix, que lidera em 30%.', 'top1'], ['24% das compras da sua marca passam por distribuidor; em Joinville e Blumenau o índice chega a 41%.', 'canal']]],
-        ['Avanços', 'green', [['A presença no Top 3 subiu para 42% das lojas, 5 p.p. acima de fevereiro.', 'top3'], ['O share de 18,0% no recorte está acima da média dos últimos 12 meses (16,9%).', 'share']]],
-        ['Ações sugeridas', 'gray', [['Negociar exposição nas 31 lojas em que a Alvenita está no Top 3, mas não é líder.', 'top3'], ['Ativar venda direta nas 12 lojas que só compram via distribuidor e giram acima de 200 sacos por mês.', 'canal'], ['Recomendar o <span class="acomp">Acompanha</span> às 58 lojas do Vale do Itajaí sem leitura de notas, para ampliar a amostra.', 'share']]],
-      ],
-    },
-    pr: {
-      kpis: [['share', 'Seu share', '24,6%', 'média do recorte · mai/26'], ['top1', 'Líder nas lojas', '31%', '7 p.p. à frente da Pedramix'], ['top3', 'Presença no Top 3', '58%', '+2 p.p. desde fev/26'], ['canal', 'Canal direto', '84%', '16% via distribuidor']],
-      groups: [
-        ['Pontos de atenção', 'amber', [['A Pedramix ganhou 3 p.p. de liderança em Londrina e Maringá no último trimestre.', 'top1'], ['Nas lojas pequenas do interior, a presença no Top 3 cai para 39%.', 'top3']]],
-        ['Avanços', 'green', [['A Alvenita é líder em 31% das lojas, a maior liderança da marca entre os estados do plano.', 'top1'], ['O canal direto chegou a 84%, 6 p.p. acima da média do recorte.', 'canal']]],
-        ['Ações sugeridas', 'gray', [['Proteger as 22 lojas de Londrina e Maringá onde a Pedramix avançou, com condição comercial dedicada.', 'top1'], ['Levar o mix de AC-III às 40 lojas do interior em que só AC-I gira.', 'top3'], ['Usar o share de 24,6% como referência para negociar metas com os distribuidores do estado.', 'share']]],
-      ],
-    },
-    sp: {
-      kpis: [['share', 'Seu share', '12,8%', 'média do recorte · mai/26'], ['top1', 'Líder nas lojas', '14%', 'Colatto lidera em 27%'], ['top3', 'Presença no Top 3', '37%', 'acima da Unimassa'], ['canal', 'Canal direto', '77%', '23% via distribuidor']],
-      groups: [
-        ['Pontos de atenção', 'amber', [['Em rejunte, a Alvenita é a 4ª em liderança (14%), atrás de Colatto, Pedramix e Unimassa.', 'top1'], ['O share de 12,8% fica 6 p.p. abaixo do share da marca em argamassas no mesmo estado.', 'share']]],
-        ['Avanços', 'green', [['A presença no Top 3 (37%) supera a da Unimassa, que lidera em mais lojas.', 'top3'], ['77% das compras são diretas, a segunda maior proporção da categoria.', 'canal']]],
-        ['Ações sugeridas', 'gray', [['Vender rejunte junto da argamassa nas 96 lojas em que a Alvenita já lidera argamassa.', 'share'], ['Priorizar as 34 lojas em que a marca está no Top 3 de rejunte, mas não é líder.', 'top3'], ['Recomendar o <span class="acomp">Acompanha</span> às lojas da Grande SP sem leitura de notas, onde a amostra ainda é menor.', 'top1']]],
-      ],
-    },
-  };
+  const BRANDS = ['b0', 'me', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7'];
+  const RADAR = Object.fromEntries(['a', 'b', 'c'].map((k) => {
+    const r = rng(`radar${k}`);
+    return [k, { label: `Recorte ${k.toUpperCase()}`, rows: BRANDS.map((id) => { const t1 = 4 + r() * 30; return [id, t1, Math.min(58, t1 + 8 + r() * 26), 30 + r() * 56]; }).sort((a, b) => b[1] - a[1]) }];
+  }));
   const radarAi = (() => {
     const pos = $('#radarPos'), ch = $('#radarCh');
     const rowsP = {}, rowsC = {};
-    RADAR.sc.rows.forEach(([n]) => {
-      const me = n === 'Alvenita' ? ' is-me' : '';
+    BRANDS.forEach((n) => {
+      const me = n === 'me' ? ' is-me' : '', w = 44 + (hash(n) % 40);
+      const name = me ? '<span class="bar__name">sua marca</span>' : `<span class="bar__name">${sk(`${w}%`, 'sk--t')}</span>`;
       const a = document.createElement('div'); a.className = `bar${me}`; a.dataset.b = n;
-      a.innerHTML = `<span class="bar__name">${n}${me ? '' : ''}</span><span class="bar__track"><i class="bar__t3"></i><i class="bar__t1"></i></span><span class="bar__vals"><b>0%</b><small>0%</small></span>`;
+      a.innerHTML = `${name}<span class="bar__track"><i class="bar__t3"></i><i class="bar__t1"></i></span><span class="bar__vals">${sk('70%', me ? 'sk--t sk--ink' : 'sk--t')}</span>`;
       pos.appendChild(a); rowsP[n] = a;
       const c = document.createElement('div'); c.className = `bar bar--ch${me}`; c.dataset.b = n;
-      c.innerHTML = `<span class="bar__name">${n}</span><span class="bar__track"><span class="bar__d">0%</span><span class="bar__i">0%</span></span>`;
+      c.innerHTML = `${name}<span class="bar__track"><span class="bar__d"></span><span class="bar__i"></span></span>`;
       ch.appendChild(c); rowsC[n] = c;
     });
-    let cur = 'sc', typing = null;
+    let cur = 'a', typing = null;
     function setRadar(key, animate = true) {
       const d = RADAR[key];
       const sP = Flip.getState($$('.bar', pos)), sC = Flip.getState($$('.bar', ch));
@@ -560,44 +465,34 @@
       [...d.rows].sort((a, b) => b[3] - a[3]).forEach(([n]) => { ch.appendChild(rowsC[n]); });
       const dur = animate && ANIM ? .9 : 0;
       d.rows.forEach(([n, t1, t3, dir]) => {
-        const p = rowsP[n], c = rowsC[n];
-        gsap.to($('.bar__t1', p), { width: `${t1 / 60 * 100}%`, duration: dur, ease: 'expo.out' });
-        gsap.to($('.bar__t3', p), { width: `${t3 / 60 * 100}%`, duration: dur, ease: 'expo.out' });
-        $('.bar__vals', p).innerHTML = `<b>${t1}%</b><small>${t3}%</small>`;
-        gsap.to($('.bar__d', c), { width: `${dir}%`, duration: dur, ease: 'expo.out' });
-        $('.bar__d', c).textContent = `${dir}%`; $('.bar__i', c).textContent = `${100 - dir}%`;
+        gsap.to($('.bar__t1', rowsP[n]), { width: `${t1 / 60 * 100}%`, duration: dur, ease: 'expo.out' });
+        gsap.to($('.bar__t3', rowsP[n]), { width: `${t3 / 60 * 100}%`, duration: dur, ease: 'expo.out' });
+        gsap.to($('.bar__d', rowsC[n]), { width: `${dir}%`, duration: dur, ease: 'expo.out' });
       });
-      $('#radarAvg').textContent = `Média ${d.avg}% direto`;
       if (dur) { Flip.from(sP, { duration: .8, ease: 'power3.inOut' }); Flip.from(sC, { duration: .8, ease: 'power3.inOut' }); }
     }
+    // IA: frases em estrutura, que se escrevem linha a linha e apontam para o indicador
+    const GROUPS = [['Pontos de atenção', 'amber', 2], ['Avanços', 'green', 2], ['Ações sugeridas', 'gray', 3]];
     function setAi(key, type = true) {
-      const d = AI[key];
-      $('#aiScope').textContent = `${RADAR[key].label} · mai/26`;
-      $('#aiKpis').innerHTML = d.kpis.map(([id, l, v, s]) => `<div class="akpi" data-ref="${id}"><small>${l}</small><b>${v}</b><span>${s}</span></div>`).join('');
-      const label = Object.fromEntries(d.kpis.map(([id, l]) => [id, l]));
-      const text = $('#aiText');
-      text.innerHTML = d.groups.map(([t, dot, items]) => `<div class="ai__group"><h4><i class="dot dot--${dot}"></i>${t}</h4><ol>${items.map(([s, ref]) => `<li><span class="ai__s" tabindex="0" data-ref="${ref}" data-full="${esc(s)}"><span class="ai__t"></span><span class="ref">${label[ref]}</span></span></li>`).join('')}</ol></div>`).join('');
-      const sents = $$('.ai__s', text);
+      const r = rng(`ai${key}`);
+      $('#aiScope').textContent = RADAR[key].label;
+      $('#aiKpis').innerHTML = [1, 2, 3, 4].map((i) => `<div class="akpi" data-ref="${i}"><small>indicador ${i}</small>${sk(40 + r() * 40, 'sk--xl')}${sk(50 + r() * 40, 'sk--t')}</div>`).join('');
+      $('#aiText').innerHTML = GROUPS.map(([t, dot, n]) => `<div class="ai__group"><h4><i class="dot dot--${dot}"></i>${t}</h4><ol>${Array.from({ length: n }, () => {
+        const ref = 1 + Math.floor(r() * 4), lines = r() < .55 ? 2 : 1;
+        return `<li><span class="ai__s" tabindex="0" data-ref="${ref}">${Array.from({ length: lines }, (_, j) => `<span class="ai__l">${sk(j === lines - 1 ? 38 + r() * 40 : 92 + r() * 8)}</span>`).join('')}<span class="ref">indicador ${ref}</span></span></li>`;
+      }).join('')}</ol></div>`).join('');
       if (typing) typing.kill();
-      if (!type || !ANIM) { sents.forEach((s) => { $('.ai__t', s).innerHTML = s.dataset.full; }); return; }
-      $$('.ref', text).forEach((r) => { r.style.opacity = 0; });
-      const plain = sents.map((s) => { const tmp = document.createElement('div'); tmp.innerHTML = s.dataset.full; return tmp.textContent; });
-      const total = plain.reduce((a, s) => a + s.length, 0);
-      const o = { c: 0 };
-      typing = gsap.to(o, { c: total, duration: total / 140, ease: 'none', onUpdate: () => {
-        let left = Math.floor(o.c);
-        sents.forEach((s, i) => {
-          const t = $('.ai__t', s), n = plain[i].length;
-          if (left >= n) { if (!s.dataset.done) { t.innerHTML = s.dataset.full; s.dataset.done = 1; gsap.to($('.ref', s), { opacity: 1, duration: .3 }); } }
-          else if (left > 0) t.innerHTML = `${esc(plain[i].slice(0, left))}<i class="caret"></i>`;
-          else t.textContent = '';
-          left -= n;
-        });
-      } });
+      if (!type || !ANIM) return;
+      const lines = $$('#aiText .ai__l .sk'), refs = $$('#aiText .ref');
+      typing = gsap.timeline()
+        .set(refs, { opacity: 0 })
+        .from(lines, { scaleX: 0, transformOrigin: 'left', duration: .55, ease: 'power1.inOut', stagger: .22 })
+        .to(refs, { opacity: 1, duration: .3, stagger: .2 }, .5);
     }
-    $('#aiText').addEventListener('pointerover', (e) => { const s = e.target.closest('.ai__s'); $$('.akpi').forEach((k) => k.classList.toggle('is-ref', !!s && k.dataset.ref === s.dataset.ref)); });
-    $('#aiText').addEventListener('focusin', (e) => { const s = e.target.closest('.ai__s'); $$('.akpi').forEach((k) => k.classList.toggle('is-ref', !!s && k.dataset.ref === s.dataset.ref)); });
-    $('#aiText').addEventListener('pointerleave', () => $$('.akpi').forEach((k) => k.classList.remove('is-ref')));
+    const hl = (s) => $$('.akpi').forEach((k) => k.classList.toggle('is-ref', !!s && k.dataset.ref === s.dataset.ref));
+    $('#aiText').addEventListener('pointerover', (e) => hl(e.target.closest('.ai__s')));
+    $('#aiText').addEventListener('focusin', (e) => hl(e.target.closest('.ai__s')));
+    $('#aiText').addEventListener('pointerleave', () => hl(null));
     function select(key, { radar = true, ai = true } = {}) {
       cur = key;
       $$('#radarPick button').forEach((b) => b.classList.toggle('is-on', b.dataset.r === key));
@@ -606,14 +501,14 @@
     }
     $$('#radarPick button').forEach((b) => b.addEventListener('click', () => select(b.dataset.r)));
     $('#aiRun').addEventListener('click', () => { const ks = Object.keys(RADAR); select(ks[(ks.indexOf(cur) + 1) % ks.length]); });
-    setRadar('sc', false);
-    setAi('sc', false);
+    setRadar('a', false);
+    setAi('a', false);
     $$('.bar__t1, .bar__t3, .bar__d').forEach((b) => gsap.set(b, { width: 0 }));
     return { reveal: () => setRadar(cur), typeAi: () => setAi(cur) };
   })();
 
   /* ==================================================================
-     CICLO: simulador Acerta + Acompanha
+     AMOSTRA: quanto mais lojas lidas, mais nítido o mapa
      ================================================================== */
   const cycle = (() => {
     const cv = $('#cycleCanvas'), ctx = cv.getContext('2d'), range = $('#cyRange');
@@ -640,21 +535,16 @@
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       DOTS.forEach((d) => {
         const on = d.u < V.p;
-        ctx.globalAlpha = on ? 1 : .5; ctx.fillStyle = on ? GREEN : '#aab4c3';
+        ctx.globalAlpha = on ? 1 : .5; ctx.fillStyle = on ? NAVY2 : '#aab4c3';
         ctx.beginPath(); ctx.arc(ox + d.x * k, oy + d.y * k, on ? 2.1 : 1.4, 0, 6.2832); ctx.fill();
       });
     }
-    const out = { stores: $('#cyStores'), err: $('#cyErr'), cuts: $('#cyCuts'), hours: $('#cyHours'), pct: $('#cyPct'), bar: $('#cyCutsBar') };
+    const out = { stores: $('#cyStores'), err: $('#cyErr'), cuts: $('#cyCuts') };
     function stats() {
-      const p = V.p, n = Math.round(2300 * p);
-      const err = 1.96 * Math.sqrt(.25 / n) * 100;
-      const cuts = Math.round(135 * Math.pow(clamp((p - .06) / .6, 0, 1), .7));
-      out.stores.textContent = nf(n);
-      out.err.textContent = `± ${nf(err, 1)} p.p.`;
-      out.cuts.textContent = `${cuts} de 135`;
-      out.bar.style.width = `${cuts / 135 * 100}%`;
-      out.hours.textContent = nf(n * 175);
-      out.pct.textContent = `${Math.round(p * 100)}%`;
+      const p = V.p, t = clamp((p - .1) / .7, 0, 1);
+      out.stores.style.width = `${8 + t * 92}%`;
+      out.err.style.width = `${Math.round(100 * (1 - 1 / Math.sqrt(1 + t * 15)) / (1 - 1 / 4))}%`;
+      out.cuts.style.width = `${Math.round(100 * Math.pow(clamp((p - .06) / .6, 0, 1), .7))}%`;
       range.style.setProperty('--p', `${(p * 100 - 10) / 70 * 100}%`);
     }
     range.addEventListener('input', () => {
@@ -668,60 +558,6 @@
       reveal: () => { if (!ANIM) return; const to = V.p; V.p = .02; gsap.to(V, { p: to, duration: 2, ease: 'power2.out', onUpdate: () => { draw(); stats(); } }); },
       resize,
     };
-  })();
-
-  /* ==================================================================
-     RECORTE: categorias × estados
-     ================================================================== */
-  (() => {
-    const RC = [['Pisos e Porcelanatos', .16], ['Revestimentos', .09], ['Argamassas', .11], ['Rejuntes', .04], ['Louças e Metais', .12], ['Tintas', .18], ['Cimento e Agregados', .2], ['Hidráulica', .1]];
-    const MKT = { sp: 5200, mg: 2900, rj: 2100, pr: 1900, rs: 1800, sc: 1500, ba: 1300, go: 1100, pe: 820, ce: 760, df: 640, pa: 600, es: 560, mt: 540, ms: 420, ma: 410, pb: 330, rn: 300, am: 300, al: 250, pi: 240, se: 200, ro: 210, to: 170, ac: 70, ap: 60, rr: 55 };
-    const REG = { Sul: ['pr', 'sc', 'rs'], Sudeste: ['sp', 'rj', 'mg', 'es'], 'Centro-Oeste': ['go', 'df', 'mt', 'ms'], Nordeste: ['ba', 'pe', 'ce', 'ma', 'pb', 'rn', 'al', 'pi', 'se'], Norte: ['pa', 'am', 'to', 'ro', 'ac', 'ap', 'rr'] };
-    const selC = new Set([0, 2]), selS = new Set(['sp', 'pr', 'sc']);
-    const catsEl = $('#rcCats'), map = $('#rcMap');
-    catsEl.innerHTML = RC.map(([n], i) => `<button type="button" aria-pressed="${selC.has(i)}" data-c="${i}">${n}</button>`).join('');
-    $('#rcRegions').innerHTML = Object.keys(REG).map((r) => `<button type="button" data-reg="${r}">${r}</button>`).join('') + '<button type="button" data-reg="*">Brasil inteiro</button><button type="button" data-reg="0">Limpar</button>';
-    STATES.forEach((s) => {
-      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      p.setAttribute('d', s.d); p.dataset.id = s.id; p.setAttribute('tabindex', '0'); p.setAttribute('role', 'checkbox');
-      p.setAttribute('aria-label', s.name);
-      const t = document.createElementNS(p.namespaceURI, 'title'); t.textContent = s.name; p.appendChild(t);
-      map.appendChild(p);
-    });
-    const vals = { m: 0, l: 0, c: 0, s: 0 };
-    const shown = { m: 0, l: 0, c: 0, s: 0 };
-    function update(animate = true) {
-      $$('button', catsEl).forEach((b) => b.setAttribute('aria-pressed', String(selC.has(+b.dataset.c))));
-      $$('path', map).forEach((p) => { const on = selS.has(p.dataset.id); p.classList.toggle('on', on); p.setAttribute('aria-checked', String(on)); });
-      const cw = [...selC].reduce((a, i) => a + RC[i][1], 0);
-      vals.m = [...selS].reduce((a, s) => a + MKT[s], 0) * cw;
-      vals.l = Math.round([...selS].reduce((a, s) => a + MKT[s] * .34, 0) * Math.min(.95, .35 + .09 * selC.size));
-      vals.c = selC.size && selS.size ? Math.min(64, 4 + selC.size * 5 + Math.ceil(selS.size / 2)) : 0;
-      vals.s = selS.size ? selC.size * 24 : 0;
-      $('#rcNC').textContent = selC.size; $('#rcNS').textContent = selS.size;
-      const catNames = [...selC].sort().map((i) => RC[i][0]);
-      const ufs = [...selS].map((s) => s.toUpperCase()).sort();
-      $('#rcList').textContent = selC.size && selS.size ? `${joinPt(catNames)} · ${ufs.length === 27 ? 'Brasil inteiro' : joinPt(ufs)}` : 'Escolha ao menos uma categoria e um estado.';
-      const paint = () => {
-        $('#rcMarket').textContent = moneyTxt(shown.m).replace(/ (bi|mi)$/, ' $1');
-        $('#rcStores').textContent = nf(Math.round(shown.l));
-        $('#rcComp').textContent = Math.round(shown.c);
-        $('#rcSku').textContent = Math.round(shown.s);
-      };
-      if (animate && ANIM) gsap.to(shown, { ...vals, duration: .7, ease: 'expo.out', overwrite: true, onUpdate: paint });
-      else { Object.assign(shown, vals); paint(); }
-    }
-    catsEl.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.c; selC.has(i) ? selC.delete(i) : selC.add(i); if (ANIM) gsap.fromTo(b, { scale: .92 }, { scale: 1, duration: .5, ease: 'back.out(3)' }); update(); });
-    $('#rcRegions').addEventListener('click', (e) => {
-      const b = e.target.closest('button'); if (!b) return; const r = b.dataset.reg;
-      if (r === '0') selS.clear(); else if (r === '*') STATES.forEach((s) => selS.add(s.id)); else { const all = REG[r].every((s) => selS.has(s)); REG[r].forEach((s) => (all ? selS.delete(s) : selS.add(s))); }
-      update();
-    });
-    const toggle = (p) => { if (!p) return; const id = p.dataset.id; selS.has(id) ? selS.delete(id) : selS.add(id); update(); };
-    map.addEventListener('click', (e) => toggle(e.target.closest('path')));
-    map.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(e.target.closest('path')); } });
-    $('#rcGo').addEventListener('click', () => { if (selC.size && selS.size) $('#fRecorte').value = $('#rcList').textContent; });
-    update(false);
   })();
 
   /* ------------------------------------------------------------------
@@ -749,7 +585,7 @@
       if (bad) { bad.focus(); if (ANIM) gsap.fromTo(bad, { x: -8 }, { x: 0, duration: .6, ease: 'elastic.out(1, .3)' }); return; }
       const nome = $('#fNome').value.trim().split(' ')[0], emp = $('#fEmp').value.trim(), rec = $('#fRecorte').value.trim();
       $('#doneTitle').textContent = `Obrigado, ${nome}.`;
-      $('#doneText').textContent = `Vamos preparar a demonstração da ${emp}${rec ? ` com o recorte ${rec}` : ''}. Entraremos em contato pelo e-mail informado.`;
+      $('#doneText').textContent = `Vamos preparar a demonstração da ${emp}${rec ? `, com foco em ${rec.replace(/[.\s]+$/, '')}` : ''}. Entraremos em contato pelo e-mail informado.`;
       form.classList.add('is-done');
       if (ANIM) gsap.from('.form__done > *', { y: 20, opacity: 0, duration: .7, stagger: .08, ease: 'expo.out' });
     });
@@ -833,7 +669,6 @@
   rise('.ai', '.ai');
   rise('.cycle > *', '.cycle');
   rise('.tcard', '.trust', { stagger: .08 });
-  rise('.recorte > *', '.recorte');
   rise('#faq details', '#faq', { y: 30, stagger: .05 });
   rise('.form', '.form');
 
@@ -845,7 +680,7 @@
     const glyph = '0123456789abcdef';
     const scr = (el, to) => { const from = el.textContent, o = { p: 0 }; gsap.to(o, { p: 1, duration: 1.2, ease: 'power2.inOut', onComplete: () => { el.textContent = to; }, onUpdate: () => { const n = Math.floor(o.p * to.length); el.textContent = to.slice(0, n) + Array.from({ length: Math.max(0, Math.max(from.length, to.length) * (1 - o.p) | 0) }, () => glyph[(Math.random() * 16) | 0]).join('').slice(0, Math.max(0, to.length - n)); } }); };
     ScrollTrigger.create({ trigger: '#trust', start: 'top 70%', once: true, onEnter: () => {
-      $$('.tvis-anon span').forEach((s, i) => gsap.delayedCall(.3 + i * .25, () => scr(s, `loja · ${(hash(s.dataset.scr) % 0xffffff).toString(16).padStart(6, '0')}…`)));
+      $$('.tvis-anon span').forEach((s, i) => gsap.delayedCall(.3 + i * .25, () => scr(s, `${(hash(s.dataset.scr) % 0xffffffff).toString(16).padStart(8, '0')}…`)));
       const bars = $$('.tvis-agg i'), big = $('.tvis-agg b');
       gsap.timeline({ delay: .5 }).from(big, { scaleY: 0, transformOrigin: 'bottom', duration: .8, ease: 'expo.out' }, .5).to(bars, { opacity: .25, y: 6, stagger: .05, duration: .4 }, .3);
       gsap.to('.tvis-own span:not(.is-me)', { filter: 'blur(3px)', duration: .8, stagger: .15, delay: .6 });
