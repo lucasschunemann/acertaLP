@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Acerta · Inteligência de mercado para a indústria de materiais de construção</title>
   <meta name="claude:search" content="Landing page de um SaaS de inteligência de mercado para indústrias de materiais de construção. Um zoom contínuo guiado pela rolagem desce do mapa do Brasil a uma loja e a uma nota fiscal e volta ao painel. O visitante faz um teste, explora um painel com drill-down, troca recortes de um radar de concorrentes, vê uma análise de IA e monta um recorte de contratação. Visual claro, navy e branco, com muito motion.">
-  <meta name="description" content="O Acerta mostra o que acontece depois do distribuidor: em que lojas o seu produto está, quanto o concorrente vendeu ao lado e onde está a próxima oportunidade. Loja por loja, nota por nota.">
+  <meta name="description" content="O Acerta lê as notas fiscais de compra das lojas de material de construção e mostra à indústria market size, share, ranking e cobertura de lojas, do país ao produto.">
   <meta name="theme-color" content="#fafaf9">
   <meta property="og:title" content="Acerta · Do Brasil inteiro à última nota">
   <meta property="og:description" content="Market size, share, ranking e cobertura de lojas a partir das notas fiscais de compra das lojas.">
@@ -67,12 +67,11 @@
     <canvas class="zoom__canvas" id="zoomCanvas" aria-hidden="true"></canvas>
 
     <div class="zoom__hero" id="zoomHero">
-      <p class="eyebrow">Inteligência de mercado para a indústria de materiais de construção</p>
-      <h1 class="h-xl hero__title" id="hero-title" data-note="Uma promessa de escala|O título descreve o movimento que a página inteira faz: do país à nota fiscal. A promessa e a narrativa são a mesma coisa.">
+      <h1 class="h-xl hero__title" id="hero-title" data-note="Título como percurso|O título descreve o caminho que a página faz logo em seguida, do país à nota fiscal.">
         <span class="line"><span>Do Brasil inteiro</span></span>
         <span class="line"><span>à última nota.</span></span>
       </h1>
-      <p class="lead hero__lead">O Acerta mostra o que acontece depois do distribuidor: em que lojas o seu produto está, quanto o concorrente vendeu ao lado e onde está a próxima oportunidade.</p>
+      <p class="lead hero__lead">O Acerta lê as notas fiscais de compra das lojas de material de construção. Com elas, a sua indústria vê em quais lojas o produto chegou e quanto o concorrente vendeu na mesma prateleira.</p>
       <div class="hero__ctas">
         <a class="btn btn--navy" href="#zoomStart" data-zoom-start>Começar o zoom <svg class="arrow" width="18" height="18"><use href="#i-down"/></svg></a>
         <a class="btn btn--ghost" href="#demonstracao">Agendar demonstração</a>
@@ -92,14 +91,14 @@
     </div>
 
     <div class="zoom__caps" id="zoomCaps">
-      <p class="cap" data-cap="1"><b class="cap__n tnum">3.887</b> lojas compram material de construção nesta amostra. Cada ponto é uma delas.</p>
-      <p class="cap" data-cap="2">São Paulo. <b>479 lojas</b> compram a sua categoria. A sua indústria está em <b>183</b>.</p>
-      <p class="cap" data-cap="3">Pisos e Porcelanatos. <b>211 lojas</b> compraram a categoria em maio. Os pontos escuros.</p>
-      <p class="cap" data-cap="4">Casa Moura, em Campinas. Uma loja entre milhares, e ela não compra da sua fábrica. Compra do distribuidor.</p>
-      <p class="cap" data-cap="5">A nota fiscal de compra conta o resto: o que entrou, de quem, por quanto, e quem estava ao lado.</p>
-      <p class="cap cap--big" data-cap="6">Esta linha é tudo o que a sua indústria não via.</p>
-      <p class="cap" data-cap="7">Agora multiplique por <b class="tnum" id="notesCount">0</b> notas de compra, em todo o país, todo mês.</p>
-      <p class="cap cap--big" data-cap="8">Milhões de notas. <span class="navy">Uma tela.</span></p>
+      <p class="cap" data-cap="1">Cada ponto é uma das <b class="cap__n tnum">3.887</b> lojas da amostra.</p>
+      <p class="cap" data-cap="2">Em São Paulo, <b>479 lojas</b> compram a sua categoria. A sua indústria vende para <b>183</b> delas.</p>
+      <p class="cap" data-cap="3">Os pontos escuros são as <b>211 lojas</b> que compraram Pisos e Porcelanatos em maio.</p>
+      <p class="cap" data-cap="4">A Casa Moura, em Campinas, compra Alvenita de um distribuidor. Para a fábrica, essa venda termina no distribuidor.</p>
+      <p class="cap" data-cap="5">A nota fiscal de compra da loja registra cada produto, o fornecedor, a quantidade e o preço pago.</p>
+      <p class="cap cap--big" data-cap="6">É esta linha que o sell-in não mostra.</p>
+      <p class="cap" data-cap="7">O Acerta faz essa leitura em <b class="tnum" id="notesCount">0</b> notas de compra por mês, no país inteiro.</p>
+      <p class="cap cap--big" data-cap="8">E organiza tudo no painel da <span class="navy">sua indústria.</span></p>
     </div>
 
     <!-- loja -->
@@ -180,7 +179,7 @@
 <!-- MANIFESTO ================================================================ -->
 <section class="section manifesto-sec">
   <div class="wrap">
-    <p class="manifesto" id="manifesto" data-note="Nomear a cegueira|Antes de vender a solução, o texto descreve a lacuna com a palavra que o público usa: sell-in. A frase acende com a rolagem para ser lida no ritmo da pessoa.">O sell-in diz quanto saiu da fábrica. Não diz em que loja o produto chegou, quanto custou na prateleira, nem quanto o concorrente vendeu ao lado. O Acerta lê as notas de compra das lojas e devolve à indústria o pedaço do mercado que ela não via.</p>
+    <p class="manifesto" id="manifesto" data-note="Nomear a lacuna|O texto usa o termo do público, sell-in, e descreve o que falta nele antes de apresentar o produto. As palavras acendem com a rolagem, no ritmo da leitura.">O sell-in registra o que a fábrica vendeu ao distribuidor. O que acontece depois, em qual loja o produto foi parar e a que preço, fica fora dos relatórios. O Acerta cobre essa parte com as notas de compra das próprias lojas.</p>
   </div>
 </section>
 
@@ -188,16 +187,15 @@
 <section class="section test-sec" id="teste">
   <div class="wrap">
     <div class="section__head">
-      <p class="eyebrow">Teste</p>
       <h2 class="h-l">Onde foi parar o seu produto?</h2>
-      <p class="lead">Três perguntas que o sell-in não responde. Responda com o que você sabe hoje e compare com o que as notas mostram.</p>
+      <p class="lead">Responda com o que a sua indústria sabe hoje. No fim, compare com o que as notas fiscais mostram.</p>
     </div>
 
-    <div class="quiz" id="quiz" data-note="Fazer sentir a lacuna|O teste não explica o problema: faz a pessoa errar. O chute contra o dado gera o argumento de venda sem uma linha de texto promocional.">
+    <div class="quiz" id="quiz" data-note="Aprender pelo erro|O teste pede uma estimativa antes de mostrar o dado. A diferença entre as duas explica o problema melhor que um parágrafo.">
       <aside class="quiz__brief">
         <span class="quiz__tag">O que a fábrica sabe</span>
         <p class="quiz__known"><b>R$ 2,0 mi</b> de Piso Acetinado 60×60 vendidos em São Paulo nos últimos 12 meses.</p>
-        <p class="muted">Para distribuidores. Daí em diante, nenhuma informação.</p>
+        <p class="muted">Vendidos a distribuidores. Depois disso, a fábrica não tem dado.</p>
         <ol class="quiz__steps" id="quizSteps"><li class="is-on">Cobertura</li><li>Faixa de preço</li><li>Ranking</li><li>Resultado</li></ol>
       </aside>
 
@@ -241,7 +239,7 @@
           <h3 class="q__t" id="quizScore">Você acertou 0 de 3.</h3>
           <div class="res" id="quizRes"></div>
           <div class="res__foot">
-            <p>O Acerta responde as três, todo mês, em cada estado e em cada produto.</p>
+            <p>No Acerta, essas respostas ficam disponíveis para cada produto e estado do plano, atualizadas todo mês.</p>
             <button class="btn btn--ghost btn--sm" type="button" data-q-reset>Refazer o teste</button>
           </div>
         </div>
@@ -254,9 +252,8 @@
 <section class="section product-sec" id="produto">
   <div class="wrap">
     <div class="section__head">
-      <p class="eyebrow">Produto</p>
-      <h2 class="h-l">Agora a câmera é sua.</h2>
-      <p class="lead">Este é o Acerta, com dados de exemplo. Clique num estado do plano, desça até a categoria e abra um produto base.</p>
+      <h2 class="h-l">Explore o Acerta com dados de exemplo.</h2>
+      <p class="lead">Clique num estado do plano para ver as categorias. Depois escolha uma classificação para abrir o produto base.</p>
     </div>
   </div>
   <div class="wrap wrap--wide">
@@ -323,9 +320,8 @@
 <section class="section radar-sec" id="radar">
   <div class="wrap">
     <div class="section__head">
-      <p class="eyebrow">Radar de mercado</p>
-      <h2 class="h-l">Quem lidera em cada loja, e por qual caminho.</h2>
-      <p class="lead">Troque o recorte e veja o ranking se reorganizar: liderança nas lojas, presença no Top 3 e quanto cada marca vende direto da fábrica.</p>
+      <h2 class="h-l">Liderança nas lojas e canal de compra, marca por marca.</h2>
+      <p class="lead">Troque o recorte para ver como as marcas se reorganizam em cada estado e categoria.</p>
     </div>
     <div class="seg-pick" id="radarPick" role="tablist" aria-label="Recorte do radar">
       <button type="button" role="tab" class="is-on" data-r="sc">Santa Catarina · Argamassa Colante</button>
@@ -351,11 +347,10 @@
 <section class="section ai-sec" id="ia">
   <div class="wrap">
     <div class="section__head">
-      <p class="eyebrow">Análise de IA</p>
-      <h2 class="h-l">Uma análise que mostra de onde tirou cada frase.</h2>
-      <p class="lead">A análise lê o recorte e aponta o que merece atenção, o que avançou e o que fazer. Passe o mouse sobre uma frase para ver o número que a sustenta.</p>
+      <h2 class="h-l">Análise de IA com a fonte de cada afirmação.</h2>
+      <p class="lead">A análise resume o recorte em pontos de atenção, avanços e ações sugeridas. Passe o mouse sobre uma frase para ver o indicador que a sustenta.</p>
     </div>
-    <div class="ai" id="ai" data-note="IA auditável|Para quem trabalha com dados, texto gerado sem fonte é ruído. Cada afirmação está ligada ao indicador que a sustenta, e o vínculo aparece no hover: a confiança vem da verificação, não do tom.">
+    <div class="ai" id="ai" data-note="IA auditável|Para quem trabalha com dados, texto sem fonte não serve. Cada afirmação está ligada ao indicador que a sustenta, e o vínculo aparece no hover.">
       <div class="ai__bar">
         <span class="ai__title"><svg width="16" height="16"><use href="#i-spark"/></svg> Análise de IA <small class="muted" id="aiScope">Santa Catarina · Argamassa Colante · mai/26</small></span>
         <div class="ai__legend"><span><i class="dot dot--amber"></i>2 pontos de atenção</span><span><i class="dot dot--green"></i>2 avanços</span><span><i class="dot dot--gray"></i>3 ações sugeridas</span></div>
@@ -373,11 +368,10 @@
 <section class="section cycle-sec" id="ciclo">
   <div class="wrap">
     <div class="section__head">
-      <p class="eyebrow eyebrow--green">Acerta + Acompanha</p>
-      <h2 class="h-l">Suas lojas ganham tempo. Você ganha nitidez.</h2>
-      <p class="lead">Os dados do Acerta vêm das lojas que usam o Acompanha, o app que monta o pedido a partir das notas fiscais e organiza a cotação com os representantes. Recomendar o Acompanha à sua rede melhora a operação dela e a sua leitura do mercado.</p>
+      <h2 class="h-l">Quanto mais lojas usam o Acompanha, mais preciso fica o Acerta.</h2>
+      <p class="lead">Os dados do Acerta vêm das lojas que usam o Acompanha, o app que lê as notas fiscais, monta o pedido e organiza a cotação com os representantes. Ao recomendar o Acompanha às lojas da sua rede, a sua indústria amplia a amostra do próprio recorte.</p>
     </div>
-    <div class="cycle" data-note="O ciclo tornado tangível|Em vez de um diagrama de flywheel, um controle direto: a pessoa move a adesão e vê o mapa ganhar definição. A cor verde só aparece aqui, como assinatura do produto irmão.">
+    <div class="cycle" data-note="O ciclo como controle|No lugar de um diagrama, um controle direto: a pessoa ajusta a adesão e vê o mapa ficar mais preciso. O verde aparece só aqui, como cor do Acompanha.">
       <div class="cycle__map">
         <canvas id="cycleCanvas" aria-hidden="true"></canvas>
         <div class="cycle__pct"><b class="tnum" id="cyPct">30%</b><small>das lojas da sua base usando o Acompanha</small></div>
@@ -402,9 +396,8 @@
 <section class="section trust-sec" id="metodo">
   <div class="wrap">
     <div class="section__head">
-      <p class="eyebrow">Privacidade e método</p>
-      <h2 class="h-l">Ninguém vê a loja. Todo mundo vê o mercado.</h2>
-      <p class="lead">A pergunta que toda indústria faz primeiro: os meus números aparecem para o concorrente? Não. Assim é o tratamento, da nota ao indicador.</p>
+      <h2 class="h-l">Os dados de cada loja e de cada indústria ficam protegidos.</h2>
+      <p class="lead">Nenhuma indústria vê os números de outra, e nenhuma loja pode ser identificada. Estas são as etapas do tratamento, da nota fiscal ao indicador.</p>
     </div>
     <div class="trust" id="trust">
       <article class="tcard">
@@ -419,7 +412,7 @@
       </article>
       <article class="tcard">
         <div class="tcard__vis tvis-own" aria-hidden="true"><span class="is-me">Alvenita · sua marca</span><span>Concorrente A</span><span>Concorrente B</span></div>
-        <h3>Cada indústria vê o que é seu</h3>
+        <h3>Cada indústria vê os próprios números</h3>
         <p>O seu desempenho aparece em detalhe só para você. O dos concorrentes chega por marca e por recorte, nunca por loja.</p>
       </article>
       <article class="tcard">
@@ -445,15 +438,14 @@
 <section class="section recorte-sec" id="recorte">
   <div class="wrap">
     <div class="section__head">
-      <p class="eyebrow">Contratação</p>
       <h2 class="h-l">Monte o seu recorte.</h2>
-      <p class="lead">O Acerta é contratado por categoria e por estado. Escolha o que a sua indústria vende e onde quer enxergar; a proposta parte daqui.</p>
+      <p class="lead">A contratação é feita por categoria e por estado. Escolha as categorias que a sua indústria vende e os estados que quer acompanhar.</p>
     </div>
-    <div class="recorte" data-note="Preço como escopo|Sem tabela de planos: a contratação é combinatória (categorias × estados). O configurador mostra o que a pessoa passa a enxergar, e o formulário já chega com o recorte preenchido.">
+    <div class="recorte" data-note="Preço como escopo|A contratação combina categorias e estados, então não há tabela de planos. O configurador mostra o que a indústria passa a acompanhar, e o formulário chega preenchido com o recorte.">
       <div class="recorte__pick">
-        <p class="recorte__lbl">1. Categorias</p>
+        <p class="recorte__lbl">Categorias</p>
         <div class="cats" id="rcCats"></div>
-        <p class="recorte__lbl">2. Estados <span class="muted">clique no mapa ou escolha uma região</span></p>
+        <p class="recorte__lbl">Estados <span class="muted">clique no mapa ou escolha uma região</span></p>
         <div class="regions" id="rcRegions"></div>
         <svg class="recorte__map" id="rcMap" viewBox="0 0 613 639" role="group" aria-label="Selecione os estados"></svg>
       </div>
@@ -475,8 +467,8 @@
 
 <!-- PERGUNTAS =============================================================== -->
 <section class="section" id="perguntas">
-  <div class="wrap faq-grid">
-    <div class="section__head"><p class="eyebrow">Perguntas</p><h2 class="h-l">Perguntas frequentes</h2></div>
+  <div class="wrap faq-wrap">
+    <div class="section__head"><h2 class="h-l">Perguntas frequentes</h2></div>
     <div class="faq" id="faq">
       <details><summary>De onde vêm os dados? <svg><use href="#i-plus"/></svg></summary><div class="faq__a"><p>Das notas fiscais de compra das lojas de material de construção que usam o Acompanha. Cada nota registra o que a loja comprou, de quem, em que quantidade e por quanto, inclusive quando a compra é feita via distribuidor.</p></div></details>
       <details><summary>Os meus concorrentes veem os meus números? <svg><use href="#i-plus"/></svg></summary><div class="faq__a"><p>Não. O seu desempenho detalhado é visível só para a sua indústria. Concorrentes aparecem por marca e por recorte, sempre agregados, e nenhuma loja ou preço individual é exposto.</p></div></details>
@@ -492,8 +484,8 @@
 <section class="cta" id="demonstracao">
   <div class="wrap cta__grid">
     <div class="cta__copy">
-      <h2 class="h-l">Veja o seu mercado com as notas das lojas.</h2>
-      <p class="lead">Em 40 minutos, mostramos o Acerta no recorte da sua indústria: market size, share, cobertura e radar, com a análise de IA ao vivo.</p>
+      <h2 class="h-l">Veja o Acerta com os dados da sua categoria.</h2>
+      <p class="lead">Na demonstração, de 40 minutos, abrimos o Acerta no recorte da sua indústria: market size, share, cobertura de lojas, radar e análise de IA.</p>
     </div>
     <form class="form" id="ctaForm" novalidate>
       <div class="form__fields">

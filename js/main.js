@@ -297,7 +297,7 @@
       if (!ANIM) { R.breathe = 0; return; }
       gsap.timeline({ defaults: { ease: 'expo.out' }, delay: .1 })
         .from('.hero__title .line > span', { yPercent: 115, duration: 1.2, stagger: .09 })
-        .from('.zoom__hero .eyebrow, .hero__lead, .hero__ctas, .hero__legend', { y: 26, opacity: 0, duration: 1, stagger: .07 }, '-=.95')
+        .from('.hero__lead, .hero__ctas, .hero__legend', { y: 26, opacity: 0, duration: 1, stagger: .07 }, '-=.95')
         .to(R, { intro: 1, duration: 2.4, ease: 'power2.out' }, .1);
     }
     function start() { const st = tl.scrollTrigger; return st.start + (st.end - st.start) * (1.45 / tl.duration()); }
@@ -336,16 +336,16 @@
       const score = [ok1, ok2, ok3].filter(Boolean).length;
       $('#quizScore').textContent = `Você acertou ${score} de 3.`;
       const fx = ['menor preço', 'intermediária', 'maior preço'], mk = [36, 50, 14], ind = [27, 18, 55];
-      const i1 = A[0] < 64 ? `O produto está em mais lojas do que você imaginava. O que falta é saber em quais, e o Acerta lista uma a uma.` : A[0] > 64 ? `O produto está em menos lojas do que parecia: 34 lojas compram o mesmo produto de concorrentes.` : 'Na mosca. Agora imagine responder isso para cada produto, em cada estado.';
+      const i1 = A[0] < 64 ? `O produto está em mais lojas do que você estimou. O Acerta mostra quais são.` : A[0] > 64 ? `O produto está em menos lojas do que você estimou: 34 lojas compram o mesmo produto de concorrentes.` : 'Acertou. O Acerta mostra também quais são essas 64 lojas.';
       $('#quizRes').innerHTML = `
         <div class="ritem"><div class="ritem__hd"><b>Cobertura de lojas</b><span class="ritem__ok ${ok1 ? 'yes' : 'no'}">${ok1 ? 'Acertou' : 'Errou'}</span></div>
           <div class="ritem__bars">${bar('seu chute', A[0] / 98 * 100, `${A[0]} lojas`)}${bar('as notas', 64 / 98 * 100, '64 lojas', true)}</div><p>${i1}</p></div>
         <div class="ritem"><div class="ritem__hd"><b>Faixa de preço do mercado</b><span class="ritem__ok ${ok2 ? 'yes' : 'no'}">${ok2 ? 'Acertou' : `Errou · você disse ${fx[A[1]]}`}</span></div>
           <div class="ritem__bars">${fx.map((f, i) => bar(f, mk[i], `${mk[i]}% · ${ind[i]}%`, i === 1)).join('')}</div>
-          <p>O mercado concentra 50% do volume na faixa intermediária. A sua indústria concentra 55% na de maior preço: há espaço para uma linha de entrada.</p></div>
+          <p>O mercado concentra 50% do volume na faixa intermediária. A sua indústria concentra 55% das vendas na faixa de maior preço.</p></div>
         <div class="ritem"><div class="ritem__hd"><b>Ranking no produto</b><span class="ritem__ok ${ok3 ? 'yes' : 'no'}">${ok3 ? 'Acertou' : `Errou · você disse ${A[2]}º`}</span></div>
           <div class="ritem__bars">${bar('seu chute', (6 - A[2]) / 5 * 100, `${A[2]}º de 5`)}${bar('as notas', 60, '3º de 5', true)}</div>
-          <p>3º de 5, com 24,32% de share e R$ 2,0 mi vendidos. O 2º lugar está a 4 p.p. de distância.</p></div>`;
+          <p>A sua indústria é a 3ª de 5, com 24,32% de share e R$ 2,0 mi vendidos. O 2º lugar tem 4 p.p. a mais.</p></div>`;
       requestAnimationFrame(() => $$('#quizRes [data-w]').forEach((el, i) => {
         if (ANIM) gsap.to(el, { width: `${el.dataset.w}%`, duration: 1.1, ease: 'expo.out', delay: .4 + i * .06 });
         else el.style.width = `${el.dataset.w}%`;
@@ -814,7 +814,7 @@
     const s = new SplitText(hd, { type: 'lines', linesClass: 'sline', mask: 'lines' });
     gsap.from(s.lines, { yPercent: 110, duration: 1.2, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: hd, start: 'top 85%' } });
   });
-  $$('.section__head .lead, .section__head .eyebrow').forEach((el) => gsap.from(el, { y: 24, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
+  $$('.section__head .lead').forEach((el) => gsap.from(el, { y: 24, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%' } }));
 
   /* ---------- Blocos ---------- */
   const rise = (sel, trigger, extra = {}) => gsap.from(sel, { y: 60, opacity: 0, duration: 1.1, stagger: .1, ease: 'expo.out', scrollTrigger: { trigger: trigger || sel, start: 'top 85%' }, ...extra });
