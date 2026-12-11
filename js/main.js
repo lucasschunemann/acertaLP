@@ -135,9 +135,18 @@
 
     const anchor = () => (DESKTOP() ? { ax: .64, ay: .52 } : { ax: .5, ay: .42 });
     const fit = (b, f) => Math.min(W * (DESKTOP() ? .62 : .92) / b.w, H * f / b.h);
+    // no mobile, o mapa ocupa o espaço livre entre os botões do hero e a base da tela
+    function heroMobile() {
+      const acts = document.querySelector('#zoomHero .hero__ctas') || document.getElementById('zoomHero');
+      const st = document.getElementById('zoomStage').getBoundingClientRect();
+      const top = acts ? acts.getBoundingClientRect().bottom - st.top + 20 : H * .55;
+      const avail = Math.max(H - top - 28, H * .22);
+      const k = Math.min(W * .86 / 613, avail / 639);
+      return { x: 306, y: 320, k, ax: .5, ay: (top + avail / 2) / H };
+    }
     function kf(name) {
       const A = anchor();
-      if (name === 'hero') return DESKTOP() ? { x: 306, y: 320, k: Math.min(W * .5 / 613, H * .84 / 639), ax: .72, ay: .52 } : { x: 306, y: 320, k: Math.min(W * .7 / 613, H * .3 / 639), ax: .5, ay: .77 };
+      if (name === 'hero') return DESKTOP() ? { x: 306, y: 320, k: Math.min(W * .5 / 613, H * .84 / 639), ax: .72, ay: .52 } : heroMobile();
       if (name === 'br') return { x: 306, y: 320, k: fit(BR, DESKTOP() ? .82 : .5), ...A };
       if (name === 'sp') return { x: spB.x + spB.w / 2, y: spB.y + spB.h / 2, k: fit(spB, DESKTOP() ? .6 : .36), ...A };
       if (name === 'cat') { const s = kf('sp'); return { ...s, k: s.k * 1.12 }; }
