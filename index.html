@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Acerta · Inteligência de mercado para a indústria de materiais de construção</title>
+  <meta name="description" content="O Acerta mostra o que acontece depois do distribuidor: em que lojas o seu produto está, quanto o concorrente vendeu ao lado e onde está a próxima oportunidade. Loja por loja, nota por nota.">
+  <meta name="theme-color" content="#fafaf9">
+  <meta property="og:title" content="Acerta · Do Brasil inteiro à última nota">
+  <meta property="og:description" content="Market size, share, ranking e cobertura de lojas a partir das notas fiscais de compra das lojas.">
+  <link rel="preload" href="vendor/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="vendor/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='8' fill='%23183358'/%3E%3Ccircle cx='14' cy='14' r='6.5' fill='none' stroke='%23fff' stroke-width='2.2'/%3E%3Ccircle cx='14' cy='14' r='2.2' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.remove('no-js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduced');</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo-mark" viewBox="0 0 28 28"><rect width="28" height="28" rx="8" fill="currentColor"/><circle cx="14" cy="14" r="6.5" fill="none" stroke="#fff" stroke-width="2.2"/><circle cx="14" cy="14" r="2.2" fill="#fff"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.6L19.5 10l-5.7 1.6L12 17l-1.8-5.4L4.5 10l5.7-1.4z" fill="currentColor"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" fill="currentColor"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5V20h-5v-5H9v5H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 19V11M12 19V5M19 19v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></g></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></g></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></g></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="Acerta, início"><svg class="logo__mark" aria-hidden="true"><use href="#logo-mark"/></svg><span>acerta</span></a>
+  <nav class="nav__links" aria-label="Seções">
+    <a href="#zoom">O zoom</a>
+    <a href="#teste">Teste</a>
+    <a href="#produto">Produto</a>
+    <a href="#ciclo">Acompanha</a>
+    <a href="#recorte">Recorte</a>
+    <a href="#perguntas">Perguntas</a>
+  </nav>
+  <div class="nav__right">
+    <button class="case-toggle" id="caseToggle" type="button" aria-pressed="false" title="Mostrar as notas de design (atalho: N)">
+      <span class="case-toggle__switch" aria-hidden="true"></span>
+      <span class="case-toggle__text">Notas de design</span>
+    </button>
+    <a class="btn btn--navy btn--sm" href="#demonstracao"><span class="hide-s">Agendar demonstração</span><span class="show-s">Demonstração</span></a>
+  </div>
+</header>
+
+<div class="case-banner" role="status">
+  <i aria-hidden="true"></i>
+  <span>Notas de design ligadas. Passe o mouse nos marcadores numerados.</span>
+  <button type="button" data-case-off>Desligar</button>
+</div>
+
+<main id="top">
+
+<!-- ZOOM: hero + descida + subida =========================================== -->
+<section class="zoom" id="zoom" aria-labelledby="hero-title">
+  <div class="zoom__stage" id="zoomStage">
+    <canvas class="zoom__canvas" id="zoomCanvas" aria-hidden="true"></canvas>
+
+    <div class="zoom__hero" id="zoomHero">
+      <p class="eyebrow">Inteligência de mercado para a indústria de materiais de construção</p>
+      <h1 class="h-xl hero__title" id="hero-title" data-note="Uma promessa de escala|O título descreve o movimento que a página inteira faz: do país à nota fiscal. A promessa e a narrativa são a mesma coisa.">
+        <span class="line"><span>Do Brasil inteiro</span></span>
+        <span class="line"><span>à última nota.</span></span>
+      </h1>
+      <p class="lead hero__lead">O Acerta mostra o que acontece depois do distribuidor: em que lojas o seu produto está, quanto o concorrente vendeu ao lado e onde está a próxima oportunidade.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--navy" href="#zoomStart" data-zoom-start>Começar o zoom <svg class="arrow" width="18" height="18"><use href="#i-down"/></svg></a>
+        <a class="btn btn--ghost" href="#demonstracao">Agendar demonstração</a>
+      </div>
+      <p class="hero__legend"><i></i> cada ponto é uma loja que compra material de construção</p>
+    </div>
+
+    <ol class="zoom__crumbs" id="zoomCrumbs" aria-hidden="true">
+      <li>Brasil</li><li>São Paulo</li><li>Pisos e Porcelanatos</li><li>Casa Moura</li><li>NF-e 48.213</li><li>PB-3112</li>
+    </ol>
+
+    <div class="zoom__scale" id="zoomScale" aria-hidden="true" data-note="A régua dos Eames|Em Powers of Ten (1977), Charles e Ray Eames marcam cada salto de escala na tela. Aqui a régua faz o mesmo e usa os níveis do próprio produto: país, estado, categoria, loja, nota, SKU.">
+      <span class="zoom__ratio" id="zoomRatio">1 : 40.000.000</span>
+      <ul>
+        <li>país</li><li>estado</li><li>categoria</li><li>loja</li><li>nota</li><li>SKU</li>
+      </ul>
+    </div>
+
+    <div class="zoom__caps" id="zoomCaps">
+      <p class="cap" data-cap="1"><b class="cap__n tnum">3.887</b> lojas compram material de construção nesta amostra. Cada ponto é uma delas.</p>
+      <p class="cap" data-cap="2">São Paulo. <b>479 lojas</b> compram a sua categoria. A sua indústria está em <b>183</b>.</p>
+      <p class="cap" data-cap="3">Pisos e Porcelanatos. <b>211 lojas</b> compraram a categoria em maio. Os pontos escuros.</p>
+      <p class="cap" data-cap="4">Casa Moura, em Campinas. Uma loja entre milhares, e ela não compra da sua fábrica. Compra do distribuidor.</p>
+      <p class="cap" data-cap="5">A nota fiscal de compra conta o resto: o que entrou, de quem, por quanto, e quem estava ao lado.</p>
+      <p class="cap cap--big" data-cap="6">Esta linha é tudo o que a sua indústria não via.</p>
+      <p class="cap" data-cap="7">Agora multiplique por <b class="tnum" id="notesCount">0</b> notas de compra, em todo o país, todo mês.</p>
+      <p class="cap cap--big" data-cap="8">Milhões de notas. <span class="navy">Uma tela.</span></p>
+    </div>
+
+    <!-- loja -->
+    <article class="store" id="storeCard" aria-hidden="true">
+      <header class="store__hd">
+        <span class="store__av">CM</span>
+        <div><b>Casa Moura Materiais de Construção</b><small>Campinas, SP · loja de médio porte</small></div>
+      </header>
+      <dl class="store__kv">
+        <div><dt>Notas de compra por mês</dt><dd class="tnum">214</dd></div>
+        <div><dt>Fornecedores ativos</dt><dd class="tnum">38</dd></div>
+        <div><dt>Compra Alvenita via</dt><dd>distribuidor</dd></div>
+      </dl>
+      <p class="store__acomp"><i></i> Usa o Acompanha · notas lidas automaticamente</p>
+    </article>
+
+    <!-- nota fiscal -->
+    <article class="nf" id="nfCard" aria-hidden="true">
+      <header class="nf__hd">
+        <div><b>DANFE</b><small>Documento auxiliar da nota fiscal eletrônica</small></div>
+        <div class="nf__no"><b>NF-e 48.213</b><small>Série 1 · 14/05/2026</small></div>
+      </header>
+      <div class="nf__parties">
+        <div><small>Emitente</small><b>Distribuidora Vale Paulista Ltda.</b></div>
+        <div><small>Destinatário</small><b>Casa Moura Materiais de Construção</b></div>
+      </div>
+      <div class="nf__table">
+        <div class="nf__row nf__row--hd"><span>Produto</span><span>Qtd.</span><span>Unit.</span><span>Total</span></div>
+        <div class="nf__row" data-line="hit"><span>PISO ACETINADO 60X60 AREIA · ALVENITA</span><span>120 m²</span><span>59,90</span><span>7.188,00</span></div>
+        <div class="nf__row" data-line="rival"><span>PORCELANATO POLIDO 80X80 · PEDRAMIX</span><span>80 m²</span><span>89,50</span><span>7.160,00</span></div>
+        <div class="nf__row"><span>ARGAMASSA AC-III 20KG · LIGANORTE</span><span>60 sc</span><span>32,40</span><span>1.944,00</span></div>
+        <div class="nf__row"><span>REJUNTE FLEX CINZA 5KG · COLATTO</span><span>30 un</span><span>18,90</span><span>567,00</span></div>
+      </div>
+      <footer class="nf__ft"><span>Valor total da nota</span><b class="tnum">R$ 16.859,00</b></footer>
+      <div class="nf__callout" id="nfCallout">
+        <span class="nf__tag">sell-out</span>
+        <p><b>Alvenita · Piso Acetinado 60×60</b> · 120 m² a R$ 59,90 · canal indireto · Campinas, SP</p>
+        <p class="muted">Na mesma nota, a Pedramix vendeu 80 m² de porcelanato.</p>
+      </div>
+    </article>
+
+    <!-- painel final -->
+    <div class="dash" id="dashCard" aria-hidden="true">
+      <div class="dash__top">
+        <span class="app-av">AL</span>
+        <span class="dash__chip"><svg width="14" height="14"><use href="#i-cal"/></svg> Mai/26 <em>Mensal</em></span>
+        <span class="dash__chip">Todas as marcas</span>
+        <span class="dash__seg"><b>Todos</b><span>Diretos</span></span>
+        <span class="dash__ai"><svg width="14" height="14"><use href="#i-spark"/></svg> Assistente de IA</span>
+      </div>
+      <div class="dash__body">
+        <div class="dash__head">
+        <small class="muted">Brasil</small>
+        <h3 class="dash__title">Visão nacional</h3>
+        <div class="kpis">
+          <div class="kpi"><small>Market size</small><b><span data-count="14.42" data-dec="2" data-pre="R$ ">0</span> <em>bi</em></b><span class="kpi__sub">compras do mercado no recorte</span><i class="kpi__bar"><i style="--w:13%"></i></i></div>
+          <div class="kpi"><small>Ranking</small><b><span data-count="5" data-dec="0">0</span>º <em>de 11</em></b><span class="kpi__sub">indústrias ativas no recorte</span><span class="pill pill--good">3 posições</span></div>
+          <div class="kpi"><small>Share de mercado</small><b><span data-count="15.24" data-dec="2">0</span>%</b><span class="kpi__sub">do volume financeiro total</span><span class="pill pill--good">+0,21 p.p.</span></div>
+          <div class="kpi"><small>Lojas atendidas</small><b><span data-count="1668" data-dec="0">0</span> <em>/ 3.887</em></b><span class="kpi__sub">lojas compradoras</span><i class="kpi__bar"><i style="--w:43%"></i></i></div>
+        </div>
+        </div>
+        <div class="dash__lower">
+          <div class="dash__mapslot" id="dashMapSlot"></div>
+          <div class="dash__list">
+            <div class="dl__hd"><span>Estado</span><span>Market size</span><span>Share</span></div>
+            <div class="dl__row"><b>SP</b><span>São Paulo</span><span>R$ 1,87 bi</span><span>23,65%</span></div>
+            <div class="dl__row dl__row--out"><b>MG</b><span>Minas Gerais</span><span class="warn">fora do plano</span><span class="warn">37 SKUs com giro</span></div>
+            <div class="dl__row"><b>GO</b><span>Goiás</span><span>R$ 1,20 bi</span><span>21,84%</span></div>
+            <div class="dl__row"><b>PR</b><span>Paraná</span><span>R$ 1,11 bi</span><span>21,30%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <span id="zoomStart" class="sr-only">Início do zoom</span>
+</section>
+
+<!-- MANIFESTO ================================================================ -->
+<section class="section manifesto-sec">
+  <div class="wrap">
+    <p class="manifesto" id="manifesto" data-note="Nomear a cegueira|Antes de vender a solução, o texto descreve a lacuna com a palavra que o público usa: sell-in. A frase acende com a rolagem para ser lida no ritmo da pessoa.">O sell-in diz quanto saiu da fábrica. Não diz em que loja o produto chegou, quanto custou na prateleira, nem quanto o concorrente vendeu ao lado. O Acerta lê as notas de compra das lojas e devolve à indústria o pedaço do mercado que ela não via.</p>
+  </div>
+</section>
+
+<!-- TESTE ==================================================================== -->
+<section class="section test-sec" id="teste">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Teste</p>
+      <h2 class="h-l">Onde foi parar o seu produto?</h2>
+      <p class="lead">Três perguntas que o sell-in não responde. Responda com o que você sabe hoje e compare com o que as notas mostram.</p>
+    </div>
+
+    <div class="quiz" id="quiz" data-note="Fazer sentir a lacuna|O teste não explica o problema: faz a pessoa errar. O chute contra o dado gera o argumento de venda sem uma linha de texto promocional.">
+      <aside class="quiz__brief">
+        <span class="quiz__tag">O que a fábrica sabe</span>
+        <p class="quiz__known"><b>R$ 2,0 mi</b> de Piso Acetinado 60×60 vendidos em São Paulo nos últimos 12 meses.</p>
+        <p class="muted">Para distribuidores. Daí em diante, nenhuma informação.</p>
+        <ol class="quiz__steps" id="quizSteps"><li class="is-on">Cobertura</li><li>Faixa de preço</li><li>Ranking</li><li>Resultado</li></ol>
+      </aside>
+
+      <div class="quiz__board">
+        <!-- Q1 -->
+        <div class="q is-on" data-q="0">
+          <p class="q__n">Pergunta 1 de 3</p>
+          <h3 class="q__t">De cada 98 lojas que compram esse produto em SP, em quantas ele está?</h3>
+          <div class="q__slider">
+            <output class="q__out tnum" id="q1Out">40</output><span class="q__of">de 98 lojas</span>
+            <input type="range" id="q1" min="0" max="98" value="40" aria-label="Quantidade de lojas">
+            <div class="q__dots" id="q1Dots" aria-hidden="true"></div>
+          </div>
+          <button class="btn btn--navy" type="button" data-q-next>Confirmar <svg class="arrow" width="18" height="18"><use href="#i-arrow"/></svg></button>
+        </div>
+        <!-- Q2 -->
+        <div class="q" data-q="1">
+          <p class="q__n">Pergunta 2 de 3</p>
+          <h3 class="q__t">Em que faixa de preço o mercado concentra o volume desse produto?</h3>
+          <div class="q__opts" role="radiogroup" aria-label="Faixa de preço">
+            <button type="button" class="opt" data-v="0"><b>Menor preço</b><small>R$ 64,93 a R$ 81,35</small></button>
+            <button type="button" class="opt" data-v="1"><b>Intermediária</b><small>R$ 81,35 a R$ 102,62</small></button>
+            <button type="button" class="opt" data-v="2"><b>Maior preço</b><small>R$ 102,62 a R$ 120,71</small></button>
+          </div>
+        </div>
+        <!-- Q3 -->
+        <div class="q" data-q="2">
+          <p class="q__n">Pergunta 3 de 3</p>
+          <h3 class="q__t">Entre as 5 indústrias que vendem esse produto em SP, qual é a sua posição?</h3>
+          <div class="q__opts q__opts--5" role="radiogroup" aria-label="Posição no ranking">
+            <button type="button" class="opt" data-v="1"><b>1º</b></button>
+            <button type="button" class="opt" data-v="2"><b>2º</b></button>
+            <button type="button" class="opt" data-v="3"><b>3º</b></button>
+            <button type="button" class="opt" data-v="4"><b>4º</b></button>
+            <button type="button" class="opt" data-v="5"><b>5º</b></button>
+          </div>
+        </div>
+        <!-- resultado -->
+        <div class="q q--result" data-q="3">
+          <p class="q__n">Resultado</p>
+          <h3 class="q__t" id="quizScore">Você acertou 0 de 3.</h3>
+          <div class="res" id="quizRes"></div>
+          <div class="res__foot">
+            <p>O Acerta responde as três, todo mês, em cada estado e em cada produto.</p>
+            <button class="btn btn--ghost btn--sm" type="button" data-q-reset>Refazer o teste</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUTO: drill-down ===================================================== -->
+<section class="section product-sec" id="produto">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Produto</p>
+      <h2 class="h-l">Agora a câmera é sua.</h2>
+      <p class="lead">Este é o Acerta, com dados de exemplo. Clique num estado do plano, desça até a categoria e abra um produto base.</p>
+    </div>
+  </div>
+  <div class="wrap wrap--wide">
+    <div class="app" id="app" data-note="Overview first, zoom and filter, details on demand|O mantra de Ben Shneiderman (1996) organiza a navegação: visão geral, recorte por estado e categoria, detalhe do produto numa gaveta que não tira a pessoa do contexto.">
+      <aside class="app__side" aria-hidden="true">
+        <span class="app-av">AL</span>
+        <i class="is-on"><svg width="18" height="18"><use href="#i-home"/></svg></i>
+        <i><svg width="18" height="18"><use href="#i-chart"/></svg></i>
+        <span class="app__grow"></span>
+        <i><svg width="18" height="18"><use href="#i-gear"/></svg></i>
+        <span class="app-av app-av--me">MR</span>
+      </aside>
+      <div class="app__main">
+        <div class="app__top">
+          <span class="dash__chip"><svg width="14" height="14"><use href="#i-cal"/></svg> Mai/26 <em>Mensal</em></span>
+          <span class="dash__chip">Todas as marcas</span>
+          <span class="dash__seg"><b>Todos</b><span>Diretos</span></span>
+          <span class="app__upd muted">atualizado hoje, 08:40</span>
+        </div>
+        <div class="app__content">
+          <nav class="crumbs" id="exCrumbs" aria-label="Recorte"></nav>
+          <h3 class="app__title" id="exTitle">Visão nacional</h3>
+          <div class="chips" id="exChips"></div>
+          <div class="kpis kpis--app" id="exKpis"></div>
+          <div class="geo">
+            <div class="geo__hd">
+              <div><b>Presença geográfica</b><small id="exHint">clique em um estado no mapa ou na lista para descer um nível</small></div>
+              <div class="geo__plan"><small>Estados no plano</small><b>9 de 27</b></div>
+            </div>
+            <div class="geo__body">
+              <div class="geo__map"><svg id="exMap" viewBox="0 0 613 639" role="img" aria-label="Mapa do Brasil com os estados do plano"></svg><div class="geo__tip" id="exTip"></div></div>
+              <div class="geo__list">
+                <div class="sort" id="exSort" role="tablist" aria-label="Ordenar por">
+                  <small>Ordenar por</small>
+                  <button type="button" role="tab" class="is-on" data-sort="dom">dominância</button>
+                  <button type="button" role="tab" data-sort="opp">maior oportunidade</button>
+                  <button type="button" role="tab" data-sort="size">tamanho de mercado</button>
+                  <button type="button" role="tab" data-sort="exp">potencial de expansão</button>
+                </div>
+                <div class="tbl" id="exTable"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- gaveta do produto base -->
+      <div class="drawer" id="drawer" aria-hidden="true">
+        <div class="drawer__panel" data-lenis-prevent role="dialog" aria-modal="false" aria-labelledby="drTitle">
+          <header class="drawer__hd">
+            <p class="drawer__crumbs" id="drCrumbs"></p>
+            <h4 id="drTitle">Piso Acetinado 60×60</h4>
+            <p class="muted" id="drMeta"></p>
+            <button class="drawer__x" type="button" aria-label="Fechar" data-drawer-close><svg width="18" height="18"><use href="#i-x"/></svg></button>
+          </header>
+          <div class="drawer__body" id="drBody"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RADAR =================================================================== -->
+<section class="section radar-sec" id="radar">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Radar de mercado</p>
+      <h2 class="h-l">Quem lidera em cada loja, e por qual caminho.</h2>
+      <p class="lead">Troque o recorte e veja o ranking se reorganizar: liderança nas lojas, presença no Top 3 e quanto cada marca vende direto da fábrica.</p>
+    </div>
+    <div class="seg-pick" id="radarPick" role="tablist" aria-label="Recorte do radar">
+      <button type="button" role="tab" class="is-on" data-r="sc">Santa Catarina · Argamassa Colante</button>
+      <button type="button" role="tab" data-r="pr">Paraná · Argamassa Colante</button>
+      <button type="button" role="tab" data-r="sp">São Paulo · Rejunte</button>
+    </div>
+    <div class="radar" data-note="Reordenar sem perder o objeto|As barras se reordenam com FLIP (First, Last, Invert, Play, técnica de Paul Lewis). A marca muda de posição sem sumir e reaparecer, então o olho acompanha quem subiu e quem caiu.">
+      <div class="rcard">
+        <div class="rcard__hd"><b>Posição nas lojas</b><small>% de lojas em que a marca é a nº 1 (líder) ou está entre as top 3</small></div>
+        <div class="legend"><span><i class="sw sw--navy"></i>Líder · Top 1</span><span><i class="sw sw--pale"></i>Presença no Top 3</span></div>
+        <div class="bars" id="radarPos"></div>
+      </div>
+      <div class="rcard">
+        <div class="rcard__hd"><b>Como as lojas compram</b><small>Proporção de compras direto do fabricante vs. distribuidores</small><span class="rcard__avg" id="radarAvg">Média 65% direto</span></div>
+        <div class="legend"><span><i class="sw sw--navy"></i>Canal direto · indústria</span><span><i class="sw sw--amber"></i>Canal indireto · distribuidor</span></div>
+        <div class="bars" id="radarCh"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IA ====================================================================== -->
+<section class="section ai-sec" id="ia">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Análise de IA</p>
+      <h2 class="h-l">Uma análise que mostra de onde tirou cada frase.</h2>
+      <p class="lead">A análise lê o recorte e aponta o que merece atenção, o que avançou e o que fazer. Passe o mouse sobre uma frase para ver o número que a sustenta.</p>
+    </div>
+    <div class="ai" id="ai" data-note="IA auditável|Para quem trabalha com dados, texto gerado sem fonte é ruído. Cada afirmação está ligada ao indicador que a sustenta, e o vínculo aparece no hover: a confiança vem da verificação, não do tom.">
+      <div class="ai__bar">
+        <span class="ai__title"><svg width="16" height="16"><use href="#i-spark"/></svg> Análise de IA <small class="muted" id="aiScope">Santa Catarina · Argamassa Colante · mai/26</small></span>
+        <div class="ai__legend"><span><i class="dot dot--amber"></i>2 pontos de atenção</span><span><i class="dot dot--green"></i>2 avanços</span><span><i class="dot dot--gray"></i>3 ações sugeridas</span></div>
+        <button class="btn btn--navy btn--sm" type="button" id="aiRun">Gerar de novo</button>
+      </div>
+      <div class="ai__grid">
+        <div class="ai__kpis" id="aiKpis"></div>
+        <div class="ai__text" id="aiText" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CICLO =================================================================== -->
+<section class="section cycle-sec" id="ciclo">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow eyebrow--green">Acerta + Acompanha</p>
+      <h2 class="h-l">Suas lojas ganham tempo. Você ganha nitidez.</h2>
+      <p class="lead">Os dados do Acerta vêm das lojas que usam o Acompanha, o app que monta o pedido a partir das notas fiscais e organiza a cotação com os representantes. Recomendar o Acompanha à sua rede melhora a operação dela e a sua leitura do mercado.</p>
+    </div>
+    <div class="cycle" data-note="O ciclo tornado tangível|Em vez de um diagrama de flywheel, um controle direto: a pessoa move a adesão e vê o mapa ganhar definição. A cor verde só aparece aqui, como assinatura do produto irmão.">
+      <div class="cycle__map">
+        <canvas id="cycleCanvas" aria-hidden="true"></canvas>
+        <div class="cycle__pct"><b class="tnum" id="cyPct">30%</b><small>das lojas da sua base usando o Acompanha</small></div>
+      </div>
+      <div class="cycle__side">
+        <label class="cycle__label" for="cyRange">Lojas da sua base com Acompanha</label>
+        <input type="range" id="cyRange" min="10" max="80" value="30" step="1">
+        <div class="cycle__stats">
+          <div class="cst"><small>Lojas na amostra do seu recorte</small><b class="tnum" id="cyStores">0</b></div>
+          <div class="cst"><small>Margem do share estadual</small><b class="tnum" id="cyErr">0</b></div>
+          <div class="cst"><small>Recortes estado × categoria com leitura confiável</small><b class="tnum" id="cyCuts">0</b><i class="cst__bar"><i id="cyCutsBar"></i></i></div>
+          <div class="cst cst--green"><small>Horas por ano devolvidas ao balcão das suas lojas</small><b class="tnum" id="cyHours">0</b></div>
+        </div>
+        <p class="cycle__fine">Estimativa ilustrativa com dados de exemplo. As 175 horas por loja vêm da calculadora do Acompanha.</p>
+        <a class="btn btn--green" href="https://acompanha-umber.vercel.app" target="_blank" rel="noopener">Conhecer o Acompanha <svg class="arrow" width="18" height="18"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACIDADE ============================================================= -->
+<section class="section trust-sec" id="metodo">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Privacidade e método</p>
+      <h2 class="h-l">Ninguém vê a loja. Todo mundo vê o mercado.</h2>
+      <p class="lead">A pergunta que toda indústria faz primeiro: os meus números aparecem para o concorrente? Não. Assim é o tratamento, da nota ao indicador.</p>
+    </div>
+    <div class="trust" id="trust">
+      <article class="tcard">
+        <div class="tcard__vis tvis-anon" aria-hidden="true"><span data-scr="Casa Moura Materiais">Casa Moura Materiais</span><span data-scr="Depósito Silva & Filhos">Depósito Silva & Filhos</span><span data-scr="Constrular Campinas">Constrular Campinas</span></div>
+        <h3>Anonimização na origem</h3>
+        <p>Identificação da loja e preço individual saem da base antes de qualquer análise. O que segue adiante são registros sem nome.</p>
+      </article>
+      <article class="tcard">
+        <div class="tcard__vis tvis-agg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b></b></div>
+        <h3>Só agregados</h3>
+        <p>Todo número exibido resume muitas lojas. Nenhum indicador permite chegar a uma loja ou a um preço praticado por ela.</p>
+      </article>
+      <article class="tcard">
+        <div class="tcard__vis tvis-own" aria-hidden="true"><span class="is-me">Alvenita · sua marca</span><span>Concorrente A</span><span>Concorrente B</span></div>
+        <h3>Cada indústria vê o que é seu</h3>
+        <p>O seu desempenho aparece em detalhe só para você. O dos concorrentes chega por marca e por recorte, nunca por loja.</p>
+      </article>
+      <article class="tcard">
+        <div class="tcard__vis tvis-law" aria-hidden="true"><svg width="40" height="40"><use href="#i-lock"/></svg><span>LGPD</span></div>
+        <h3>Base legal e consentimento</h3>
+        <p>As lojas autorizam a leitura das notas no Acompanha. O tratamento segue a LGPD, com finalidade definida e processos documentados.</p>
+      </article>
+      <article class="tcard">
+        <div class="tcard__vis tvis-out" aria-hidden="true"><svg viewBox="0 0 200 70" preserveAspectRatio="none"><path class="out-line" d="M0 50 L25 46 L50 48 L75 42 L100 44 L125 38 L150 40 L175 34 L200 36"/><path class="out-spike" d="M100 44 L112 6 L125 38"/><circle class="out-dot" cx="112" cy="6" r="4"/></svg></div>
+        <h3>Tratamento de outliers</h3>
+        <p>Compras atípicas, como uma obra pontual ou um erro de unidade, são detectadas e tratadas antes de entrar nas séries.</p>
+      </article>
+      <article class="tcard">
+        <div class="tcard__vis tvis-clean" aria-hidden="true"><span>NF-e 48.213</span><span class="x">NF-e 48.214 · cancelada</span><span class="x">NF-e 48.213 · duplicada</span><span>NF-e 48.219</span></div>
+        <h3>Saneamento da base</h3>
+        <p>Notas canceladas, devoluções e duplicidades saem antes da conta. Unidades e descrições são padronizadas por produto base.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- RECORTE ================================================================= -->
+<section class="section recorte-sec" id="recorte">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">Contratação</p>
+      <h2 class="h-l">Monte o seu recorte.</h2>
+      <p class="lead">O Acerta é contratado por categoria e por estado. Escolha o que a sua indústria vende e onde quer enxergar; a proposta parte daqui.</p>
+    </div>
+    <div class="recorte" data-note="Preço como escopo|Sem tabela de planos: a contratação é combinatória (categorias × estados). O configurador mostra o que a pessoa passa a enxergar, e o formulário já chega com o recorte preenchido.">
+      <div class="recorte__pick">
+        <p class="recorte__lbl">1. Categorias</p>
+        <div class="cats" id="rcCats"></div>
+        <p class="recorte__lbl">2. Estados <span class="muted">clique no mapa ou escolha uma região</span></p>
+        <div class="regions" id="rcRegions"></div>
+        <svg class="recorte__map" id="rcMap" viewBox="0 0 613 639" role="group" aria-label="Selecione os estados"></svg>
+      </div>
+      <div class="recorte__sum">
+        <p class="recorte__formula"><b class="tnum" id="rcNC">2</b> categorias <span>×</span> <b class="tnum" id="rcNS">3</b> estados</p>
+        <div class="rsum">
+          <div><small>Market size no recorte</small><b class="tnum" id="rcMarket">R$ 0</b></div>
+          <div><small>Lojas compradoras mapeadas</small><b class="tnum" id="rcStores">0</b></div>
+          <div><small>Concorrentes monitorados</small><b class="tnum" id="rcComp">0</b></div>
+          <div><small>Produtos base acompanhados</small><b class="tnum" id="rcSku">0</b></div>
+        </div>
+        <p class="recorte__list" id="rcList"></p>
+        <a class="btn btn--navy" href="#demonstracao" id="rcGo">Receber proposta para este recorte <svg class="arrow" width="18" height="18"><use href="#i-arrow"/></svg></a>
+        <p class="cycle__fine">Valores de exemplo. A proposta considera o número de categorias e de estados.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PERGUNTAS =============================================================== -->
+<section class="section" id="perguntas">
+  <div class="wrap faq-grid">
+    <div class="section__head"><p class="eyebrow">Perguntas</p><h2 class="h-l">Perguntas frequentes</h2></div>
+    <div class="faq" id="faq">
+      <details><summary>De onde vêm os dados? <svg><use href="#i-plus"/></svg></summary><div class="faq__a"><p>Das notas fiscais de compra das lojas de material de construção que usam o Acompanha. Cada nota registra o que a loja comprou, de quem, em que quantidade e por quanto, inclusive quando a compra é feita via distribuidor.</p></div></details>
+      <details><summary>Os meus concorrentes veem os meus números? <svg><use href="#i-plus"/></svg></summary><div class="faq__a"><p>Não. O seu desempenho detalhado é visível só para a sua indústria. Concorrentes aparecem por marca e por recorte, sempre agregados, e nenhuma loja ou preço individual é exposto.</p></div></details>
+      <details><summary>Com que frequência os dados são atualizados? <svg><use href="#i-plus"/></svg></summary><div class="faq__a"><p>As notas entram à medida que as lojas compram, e os indicadores são recalculados diariamente. O recorte padrão é mensal, com comparação ao período anterior.</p></div></details>
+      <details><summary>Como funciona a contratação? <svg><use href="#i-plus"/></svg></summary><div class="faq__a"><p>Por categoria e por estado. Uma indústria que vende três categorias e quer analisar cinco estados contrata essa combinação. É possível ampliar o recorte a qualquer momento.</p></div></details>
+      <details><summary>A análise de IA pode inventar números? <svg><use href="#i-plus"/></svg></summary><div class="faq__a"><p>A análise só usa os indicadores do recorte aberto e cada afirmação aponta para o número que a sustenta. Se não há dado suficiente, ela diz que não há.</p></div></details>
+      <details><summary>O que o Acompanha tem a ver com o Acerta? <svg><use href="#i-plus"/></svg></summary><div class="faq__a"><p>O Acompanha é o app de compras das lojas: lê as notas, monta o pedido e organiza a cotação. As notas que ele lê, anonimizadas e agregadas, são a matéria-prima do Acerta. Quanto mais lojas da sua rede usam o Acompanha, mais nítido fica o seu recorte.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA ===================================================================== -->
+<section class="cta" id="demonstracao">
+  <div class="wrap cta__grid">
+    <div class="cta__copy">
+      <h2 class="h-l">Veja o seu mercado com as notas das lojas.</h2>
+      <p class="lead">Em 40 minutos, mostramos o Acerta no recorte da sua indústria: market size, share, cobertura e radar, com a análise de IA ao vivo.</p>
+    </div>
+    <form class="form" id="ctaForm" novalidate>
+      <div class="form__fields">
+        <label><span>Seu nome</span><input id="fNome" autocomplete="name" placeholder="Mariana Rocha" required></label>
+        <label><span>Indústria</span><input id="fEmp" autocomplete="organization" placeholder="Alvenita" required></label>
+        <label><span>Cargo</span><select id="fCargo"><option>Comercial</option><option>Trade marketing</option><option>Inteligência de mercado / BI</option><option>Diretoria</option><option>Outro</option></select></label>
+        <label><span>E-mail corporativo</span><input id="fMail" type="email" autocomplete="email" placeholder="mariana@alvenita.com.br" required></label>
+        <label class="form__wide"><span>Recorte de interesse</span><textarea id="fRecorte" rows="2">Pisos e Porcelanatos e Argamassas · SP, PR e SC</textarea></label>
+        <button class="btn btn--light" type="submit">Agendar demonstração</button>
+        <p class="form__fine">Página de portfólio: nada é enviado.</p>
+      </div>
+      <div class="form__done" aria-live="polite">
+        <svg class="logo__mark logo__mark--lg" aria-hidden="true"><use href="#logo-mark"/></svg>
+        <h3 id="doneTitle">Pedido recebido.</h3>
+        <p id="doneText"></p>
+        <button class="btn btn--ghost-light btn--sm" type="button" data-form-reset>Voltar</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__row">
+    <a class="logo" href="#top"><svg class="logo__mark" aria-hidden="true"><use href="#logo-mark"/></svg><span>acerta</span></a>
+    <p>Acerta · proposta v0.1 · Produto e design: lucas von</p>
+    <p class="muted">Dados de exemplo. Mapa: @svg-maps/brazil (CC BY 4.0).</p>
+    <a href="#top" class="footer__top">Voltar ao topo</a>
+  </div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/Flip.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="js/brazil-map.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
